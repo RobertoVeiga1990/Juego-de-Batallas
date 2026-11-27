@@ -15,11 +15,17 @@
             touch-action: none;
         }
 
+        /* Permitir desplazamiento táctil vertical dentro del menú si la pantalla es muy pequeña */
+        #mainMenu, #mainMenu * {
+            touch-action: pan-y;
+        }
+
         body, html {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
+            height: 100dvh;
             overflow: hidden;
             background-color: #070510;
             font-family: 'Chakra Petch', sans-serif;
@@ -184,78 +190,73 @@
         <p id="bannerSub" class="font-bold text-base sm:text-2xl text-white bg-black/75 px-4 py-1.5 rounded-full border border-amber-400/60 mt-2 text-center"></p>
     </div>
 
-    <!-- MENÚ PRINCIPAL Y SELECCIÓN DE 8 LUCHADORES -->
-    <div id="mainMenu" class="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-        <div class="max-w-4xl w-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-3xl p-4 sm:p-6 shadow-[0_0_50px_rgba(168,85,247,0.45)] flex flex-col gap-3.5 my-auto">
+    <!-- MENÚ PRINCIPAL ULTRA-COMPACTO PARA TABLET (TODO VISIBLE EN UNA SOLA PANTALLA) -->
+    <div id="mainMenu" class="fixed inset-0 z-40 flex items-center justify-center p-1.5 sm:p-2 bg-slate-950/92 backdrop-blur-md overflow-y-auto">
+        <div class="max-w-5xl w-full max-h-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-2xl p-2 sm:p-3 shadow-[0_0_40px_rgba(168,85,247,0.45)] flex flex-col justify-between gap-1.5">
             
-            <!-- Título -->
-            <div class="text-center">
-                <div class="inline-block bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full mb-1 tracking-widest uppercase">
-                    Crossover Definitivo • 8 Luchadores
-                </div>
-                <h1 class="font-anime text-3xl sm:text-5xl md:text-6xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 drop-shadow-[0_4px_4px_rgba(0,0,0,0.9)]">
-                    BATALLA DE LEYENDAS
+            <!-- Cabecera + Botón de Inicio Rápido Arriba también -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5 pr-20 sm:pr-24">
+                <h1 class="font-anime text-xl sm:text-3xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400">
+                    ⚔️ BATALLA DE LEYENDAS (8 LUCHADORES)
                 </h1>
+                <div id="matchupPreview" class="text-[11px] sm:text-xs text-slate-300 bg-slate-950/90 px-2.5 py-1 rounded-lg border border-slate-800">
+                    <span class="text-pink-400 font-bold">KID BUU</span> <span class="text-amber-400 font-anime mx-1">VS</span> <span class="text-purple-400 font-bold">BILLS</span>
+                </div>
             </div>
 
-            <!-- Opciones de Modo y Dificultad -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-2.5">
-                    <label class="block text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1.5">1. Modo de Juego</label>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-amber-200 cursor-pointer transition">
-                            👤 1 Jugador (vs CPU)
+            <!-- Fila 1: Modo y Dificultad en una sola barra compacta -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">1. Modo:</span>
+                    <div class="grid grid-cols-2 gap-1 flex-1">
+                        <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition">
+                            👤 1J vs CPU
                         </button>
-                        <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-transparent cursor-pointer transition">
-                            👥 2 Jugadores (Misma Tablet)
+                        <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition">
+                            👥 2 Jugadores
                         </button>
                     </div>
                 </div>
 
-                <div id="difficultyBox" class="bg-slate-900/80 border border-slate-700 rounded-xl p-2.5">
-                    <label class="block text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1.5">2. Nivel de la CPU</label>
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button data-diff="easy" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2 rounded-lg text-xs cursor-pointer transition">
+                <div id="difficultyBox" class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">2. Nivel:</span>
+                    <div class="grid grid-cols-3 gap-1 flex-1">
+                        <button data-diff="easy" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
                             Fácil
                         </button>
-                        <button data-diff="normal" class="diff-btn bg-purple-600 text-white font-bold py-2 px-2 rounded-lg text-xs border border-purple-300 cursor-pointer transition">
+                        <button data-diff="normal" class="diff-btn bg-purple-600 text-white font-bold py-1 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition">
                             Normal
                         </button>
-                        <button data-diff="god" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2 rounded-lg text-xs cursor-pointer transition">
-                            Dios Destructor
+                        <button data-diff="god" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
+                            Dios
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Selección de Luchador J1 y Rival J2/CPU -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Fila 2: Selección de Luchador J1 y Rival J2/CPU -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 <!-- Columna Jugador 1 -->
-                <div class="bg-slate-900/75 border border-cyan-500/40 rounded-2xl p-3">
-                    <div class="flex justify-between items-center mb-2">
-                        <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider">3. Jugador 1 (Tú)</span>
-                        <span id="p1SelectedBadge" class="text-xs font-anime tracking-wider bg-pink-600 text-white px-2.5 py-0.5 rounded-full">KID BUU</span>
+                <div class="bg-slate-900/75 border border-cyan-500/40 rounded-xl p-1.5">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider">3. Jugador 1 (Tú)</span>
+                        <span id="p1SelectedBadge" class="text-[10px] font-anime tracking-wider bg-pink-600 text-white px-2 py-0.2 rounded-full">KID BUU</span>
                     </div>
-                    <div id="p1RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
+                    <div id="p1RosterGrid" class="grid grid-cols-4 gap-1"></div>
                 </div>
 
                 <!-- Columna Jugador 2 / CPU -->
-                <div class="bg-slate-900/75 border border-purple-500/40 rounded-2xl p-3">
-                    <div class="flex justify-between items-center mb-2">
-                        <span id="p2ColumnTitle" class="text-xs font-bold text-purple-300 uppercase tracking-wider">4. Rival (CPU)</span>
-                        <span id="p2SelectedBadge" class="text-xs font-anime tracking-wider bg-purple-600 text-white px-2.5 py-0.5 rounded-full">BILLS</span>
+                <div class="bg-slate-900/75 border border-purple-500/40 rounded-xl p-1.5">
+                    <div class="flex justify-between items-center mb-1">
+                        <span id="p2ColumnTitle" class="text-[10px] font-bold text-purple-300 uppercase tracking-wider">4. Rival (CPU)</span>
+                        <span id="p2SelectedBadge" class="text-[10px] font-anime tracking-wider bg-purple-600 text-white px-2 py-0.2 rounded-full">BILLS</span>
                     </div>
-                    <div id="p2RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
+                    <div id="p2RosterGrid" class="grid grid-cols-4 gap-1"></div>
                 </div>
             </div>
 
-            <!-- Ficha rápida del duelo seleccionado -->
-            <div id="matchupPreview" class="bg-slate-950/85 border border-slate-800 rounded-xl p-2.5 text-center text-xs text-slate-300">
-                <span class="text-pink-400 font-bold">KID BUU (Forma Final)</span> [Explosión Planetaria] <span class="text-amber-400 font-anime text-base mx-1">VS</span> <span class="text-purple-400 font-bold">BILLS</span> [Sol de la Destrucción]
-            </div>
-
-            <!-- Botón Iniciar -->
-            <button id="btnStartFight" class="w-full py-3 sm:py-3.5 rounded-2xl font-anime text-2xl sm:text-4xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_30px_rgba(251,191,36,0.6)] transform active:scale-95 transition cursor-pointer">
+            <!-- Botón Iniciar siempre visible abajo -->
+            <button id="btnStartFight" class="w-full py-2 sm:py-2.5 rounded-xl font-anime text-xl sm:text-3xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_20px_rgba(251,191,36,0.75)] transform active:scale-95 transition cursor-pointer shrink-0">
                 🔥 ¡COMENZAR BATALLA! 🔥
             </button>
         </div>
@@ -1368,7 +1369,6 @@
             drawKidBuu(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 11) * 3 : 0;
 
-                // Botas marrones oscuras con suela amarilla
                 ctx.fillStyle = '#451a03';
                 ctx.beginPath();
                 ctx.roundRect(-18, -16, 15, 16, 5);
@@ -1378,14 +1378,12 @@
                 ctx.fillRect(-18, -18, 15, 4);
                 ctx.fillRect(6, -18, 17, 4);
 
-                // Pantalones blancos bombachos
                 ctx.fillStyle = '#f8fafc';
                 ctx.beginPath();
                 ctx.ellipse(-10, -32, 15, 16, 0, 0, Math.PI * 2);
                 ctx.ellipse(12, -32, 15, 16, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Cinturón negro con hebilla dorada "M"
                 ctx.fillStyle = '#0f172a';
                 ctx.fillRect(-20, -48 + bob, 40, 8);
                 ctx.fillStyle = '#fbbf24';
@@ -1393,7 +1391,6 @@
                 ctx.arc(4, -44 + bob, 6.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Torso atlético y definido rosa intenso (sin chaleco)
                 ctx.fillStyle = '#f472b6';
                 ctx.beginPath();
                 ctx.moveTo(-21, -80 + bob);
@@ -1403,7 +1400,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Detalles pectorales
                 ctx.strokeStyle = '#db2777';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
@@ -1411,13 +1407,11 @@
                 ctx.lineTo(0, -64 + bob);
                 ctx.stroke();
 
-                // Cabeza rosada de Kid Buu
                 ctx.fillStyle = '#f472b6';
                 ctx.beginPath();
                 ctx.arc(2, -93 + bob, 16, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Antena larga y afilada hacia atrás
                 ctx.strokeStyle = '#f472b6';
                 ctx.lineWidth = 7.5;
                 ctx.lineCap = 'round';
@@ -1426,7 +1420,6 @@
                 ctx.quadraticCurveTo(-24, -126 + bob, -38, -102 + bob + Math.sin(this.animTime * 12) * 5);
                 ctx.stroke();
 
-                // Ojos rojos frenéticos con contorno negro
                 ctx.fillStyle = '#0f172a';
                 ctx.beginPath();
                 ctx.ellipse(10, -94 + bob, 5, 3.5, -0.25, 0, Math.PI * 2);
@@ -1436,13 +1429,11 @@
                 ctx.arc(11, -94 + bob, 2, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Sonrisa salvaje
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.arc(10, -85 + bob, 5, 0, Math.PI);
                 ctx.fill();
 
-                // Brazo derecho con brazalete negro/dorado
                 const punchExt = this.state === 'ATTACK' ? 38 : (this.state === 'BLAST' ? 28 : 0);
                 ctx.strokeStyle = '#f472b6';
                 ctx.lineWidth = 11;
@@ -1550,7 +1541,6 @@
             drawLucario(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 9) * 3 : 0;
 
-                // Cola azul
                 ctx.fillStyle = '#0284c7';
                 ctx.beginPath();
                 ctx.moveTo(-12, -45 + bob);
@@ -1558,7 +1548,6 @@
                 ctx.lineTo(-12, -36 + bob);
                 ctx.fill();
 
-                // Piernas azul oscuro tipo pantalón corto
                 ctx.fillStyle = '#1e293b';
                 ctx.fillRect(-14, -24, 10, 24);
                 ctx.fillRect(6, -24, 10, 24);
@@ -1568,7 +1557,6 @@
                 ctx.ellipse(11, -36, 12, 16, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Torso crema con púa metálica en el pecho
                 ctx.fillStyle = '#fef3c7';
                 ctx.beginPath();
                 ctx.moveTo(-16, -86 + bob);
@@ -1578,7 +1566,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Púa en el pecho
                 ctx.fillStyle = '#e2e8f0';
                 ctx.beginPath();
                 ctx.moveTo(14, -74 + bob);
@@ -1587,17 +1574,14 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Cabeza azul chacal con sensores negros atrás y orejas puntiagudas
                 ctx.fillStyle = '#0284c7';
                 ctx.beginPath();
                 ctx.arc(2, -100 + bob, 15, 0, Math.PI * 2);
                 ctx.fill();
-                // Hocico
                 ctx.beginPath();
                 ctx.ellipse(15, -97 + bob, 9, 5.5, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Orejas altas
                 ctx.beginPath();
                 ctx.moveTo(-2, -112 + bob);
                 ctx.lineTo(-6, -138 + bob);
@@ -1605,19 +1589,16 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Sensores de aura negros
                 ctx.fillStyle = '#0f172a';
                 ctx.beginPath();
                 ctx.ellipse(-16, -96 + bob, 12, 4.5, -0.4, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Ojo rojo
                 ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
                 ctx.ellipse(9, -102 + bob, 4, 2.5, -0.15, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Brazo azul con púa en el dorso de la mano
                 const punchExt = this.state === 'ATTACK' ? 38 : (this.state === 'BLAST' ? 28 : 0);
                 ctx.strokeStyle = '#0284c7';
                 ctx.lineWidth = 9;
@@ -1636,7 +1617,6 @@
             drawVoldemort(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 6) * 2 : 0;
 
-                // Túnica negra larga ondeante
                 ctx.fillStyle = '#090d16';
                 ctx.beginPath();
                 ctx.moveTo(-18, -94 + bob);
@@ -1646,24 +1626,20 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Cuello alto de túnica verde oscuro
                 ctx.strokeStyle = '#14532d';
                 ctx.lineWidth = 3;
                 ctx.stroke();
 
-                // Cabeza pálida y calva
                 ctx.fillStyle = '#e2e8f0';
                 ctx.beginPath();
                 ctx.ellipse(2, -108 + bob, 14, 16, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Ojos rojos serpentinos (sin nariz)
                 ctx.fillStyle = '#dc2626';
                 ctx.beginPath();
                 ctx.ellipse(8, -110 + bob, 3.5, 2, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Rendijas nasales
                 ctx.strokeStyle = '#475569';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
@@ -1671,7 +1647,6 @@
                 ctx.lineTo(14, -103 + bob);
                 ctx.stroke();
 
-                // Brazo y Varita de Saúco con chispa verde
                 const punchExt = this.state === 'ATTACK' ? 30 : (this.state === 'BLAST' ? 24 : 0);
                 ctx.strokeStyle = '#e2e8f0';
                 ctx.lineWidth = 7;
@@ -1680,7 +1655,6 @@
                 ctx.lineTo(25 + punchExt, -78 + bob);
                 ctx.stroke();
 
-                // Varita
                 ctx.strokeStyle = '#d6d3d1';
                 ctx.lineWidth = 3.5;
                 ctx.beginPath();
@@ -1688,18 +1662,16 @@
                 ctx.lineTo(54 + punchExt, -84 + bob);
                 ctx.stroke();
 
-                // Brillo verde en la punta de la varita
                 ctx.fillStyle = '#22c55e';
                 ctx.beginPath();
                 ctx.arc(55 + punchExt, -84 + bob, 5 + Math.sin(this.animTime * 18) * 2, 0, Math.PI * 2);
                 ctx.fill();
             }
 
-            // 5. CREEPER (Minecraft estilo 2D)
+            // 5. CREEPER
             drawCreeper(ctx) {
                 const walk = this.state === 'RUN' ? Math.sin(this.animTime * 16) * 6 : 0;
 
-                // 4 Patas pixeladas verdes
                 ctx.fillStyle = '#15803d';
                 ctx.fillRect(-22 - walk, -26, 16, 26);
                 ctx.fillRect(6 + walk, -26, 16, 26);
@@ -1707,27 +1679,23 @@
                 ctx.fillRect(-16 + walk, -24, 14, 24);
                 ctx.fillRect(10 - walk, -24, 14, 24);
 
-                // Tronco rectangular verde Creeper
                 ctx.fillStyle = '#22c55e';
                 ctx.fillRect(-18, -76, 36, 52);
                 ctx.strokeStyle = '#14532d';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(-18, -76, 36, 52);
 
-                // Manchas pixeladas
                 ctx.fillStyle = '#4ade80';
                 ctx.fillRect(-12, -68, 10, 10);
                 ctx.fillRect(4, -52, 10, 12);
                 ctx.fillStyle = '#16a34a';
                 ctx.fillRect(-10, -44, 12, 10);
 
-                // Cabeza cúbica
                 const shakeX = (this.state === 'CHARGE' || this.state === 'ULTIMATE') ? (Math.random() - 0.5) * 6 : 0;
                 ctx.fillStyle = (this.state === 'ULTIMATE' && Math.floor(this.animTime * 20) % 2 === 0) ? '#ffffff' : '#22c55e';
                 ctx.fillRect(-20 + shakeX, -112, 40, 36);
                 ctx.strokeRect(-20 + shakeX, -112, 40, 36);
 
-                // Cara icónica del Creeper
                 ctx.fillStyle = '#090d16';
                 ctx.fillRect(-6 + shakeX, -103, 8, 8);
                 ctx.fillRect(8 + shakeX, -103, 8, 8);
@@ -1741,12 +1709,10 @@
             drawHarry(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 8) * 2.5 : 0;
 
-                // Zapatos y pantalones grises
                 ctx.fillStyle = '#334155';
                 ctx.fillRect(-12, -44, 9, 44);
                 ctx.fillRect(4, -44, 9, 44);
 
-                // Túnica de Gryffindor (negra con interior rojo/dorado)
                 ctx.fillStyle = '#1e293b';
                 ctx.beginPath();
                 ctx.moveTo(-16, -86 + bob);
@@ -1756,36 +1722,30 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Bufanda roja y dorada de Gryffindor
                 ctx.fillStyle = '#dc2626';
                 ctx.fillRect(-15, -88 + bob, 30, 8);
                 ctx.fillStyle = '#facc15';
                 ctx.fillRect(-10, -88 + bob, 5, 8);
                 ctx.fillRect(4, -88 + bob, 5, 8);
-                // Extremo de la bufanda ondeando
                 ctx.fillStyle = '#dc2626';
                 ctx.fillRect(-22, -84 + bob, 8, 22);
 
-                // Cabeza
                 ctx.fillStyle = '#fed7aa';
                 ctx.beginPath();
                 ctx.arc(2, -102 + bob, 14, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Pelo negro despeinado
                 ctx.fillStyle = '#0f172a';
                 ctx.beginPath();
                 ctx.arc(0, -106 + bob, 15, Math.PI, Math.PI * 2.1);
                 ctx.fill();
 
-                // Gafas redondas
                 ctx.strokeStyle = '#0f172a';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.arc(9, -102 + bob, 4.5, 0, Math.PI * 2);
                 ctx.stroke();
 
-                // Cicatriz de rayo
                 ctx.strokeStyle = '#ef4444';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
@@ -1794,7 +1754,6 @@
                 ctx.lineTo(9, -107 + bob);
                 ctx.stroke();
 
-                // Brazo y Varita con luz roja/dorada
                 const punchExt = this.state === 'ATTACK' ? 30 : (this.state === 'BLAST' ? 24 : 0);
                 ctx.strokeStyle = '#1e293b';
                 ctx.lineWidth = 8;
@@ -1816,12 +1775,11 @@
                 ctx.fill();
             }
 
-            // 7. UNA SERPIENTE (Cobra / Basilisco Gigante)
+            // 7. UNA SERPIENTE
             drawSnake(ctx) {
                 const slither = Math.sin(this.animTime * 10) * 6;
                 const strikeExt = this.state === 'ATTACK' ? 36 : (this.state === 'BLAST' ? 22 : 0);
 
-                // Cuerpo enrollado en espiral verde esmeralda y dorado
                 ctx.strokeStyle = '#059669';
                 ctx.lineWidth = 20;
                 ctx.lineCap = 'round';
@@ -1832,7 +1790,6 @@
                 ctx.quadraticCurveTo(18, -56 - slither * 0.5, 10 + strikeExt, -82);
                 ctx.stroke();
 
-                // Vientre amarillo con escamas
                 ctx.strokeStyle = '#fde047';
                 ctx.lineWidth = 7;
                 ctx.beginPath();
@@ -1840,25 +1797,21 @@
                 ctx.quadraticCurveTo(14, -56 - slither * 0.5, 10 + strikeExt, -80);
                 ctx.stroke();
 
-                // Capucha de cobra
                 ctx.fillStyle = '#10b981';
                 ctx.beginPath();
                 ctx.ellipse(4 + strikeExt, -82, 16, 20, 0.2, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Cabeza de serpiente
                 ctx.fillStyle = '#047857';
                 ctx.beginPath();
                 ctx.ellipse(16 + strikeExt, -88, 17, 11, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Ojo amarillo reptiliano
                 ctx.fillStyle = '#facc15';
                 ctx.beginPath();
                 ctx.arc(18 + strikeExt, -91, 3.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Colmillos blancos y lengua bífida roja
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.moveTo(26 + strikeExt, -84);
@@ -1874,11 +1827,10 @@
                 ctx.stroke();
             }
 
-            // 8. RILLABOOM (Gorila Pokémon con tambor de tronco y baquetas)
+            // 8. RILLABOOM
             drawRillaboom(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 8) * 3 : 0;
 
-                // Tambor de tronco gigante delante de él
                 ctx.fillStyle = '#78350f';
                 ctx.beginPath();
                 ctx.roundRect(14, -46, 30, 46, 6);
@@ -1888,12 +1840,10 @@
                 ctx.ellipse(29, -46, 15, 5, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Piernas robustas marrones
                 ctx.fillStyle = '#5c4033';
                 ctx.fillRect(-24, -34, 16, 34);
                 ctx.fillRect(-2, -34, 16, 34);
 
-                // Torso musculoso marrón oscuro con pecho verde claro
                 ctx.fillStyle = '#4a3222';
                 ctx.beginPath();
                 ctx.ellipse(-6, -66 + bob, 30, 32, 0, 0, Math.PI * 2);
@@ -1904,7 +1854,6 @@
                 ctx.ellipse(4, -64 + bob, 18, 22, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Melena frondosa de hojas verdes gigantes
                 ctx.fillStyle = '#16a34a';
                 ctx.beginPath();
                 ctx.arc(-16, -98 + bob, 24, 0, Math.PI * 2);
@@ -1912,13 +1861,11 @@
                 ctx.arc(0, -110 + bob, 20, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Cabeza de gorila
                 ctx.fillStyle = '#5c4033';
                 ctx.beginPath();
                 ctx.arc(4, -96 + bob, 17, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Hocico marrón claro y ojos fieros
                 ctx.fillStyle = '#a16207';
                 ctx.beginPath();
                 ctx.ellipse(12, -92 + bob, 10, 8, 0, 0, Math.PI * 2);
@@ -1929,7 +1876,6 @@
                 ctx.arc(10, -100 + bob, 3, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Brazo derecho y Baqueta de madera
                 const punchExt = this.state === 'ATTACK' ? 36 : (this.state === 'BLAST' ? 24 : 0);
                 ctx.strokeStyle = '#4a3222';
                 ctx.lineWidth = 14;
@@ -1938,7 +1884,6 @@
                 ctx.lineTo(24 + punchExt, -62 + bob);
                 ctx.stroke();
 
-                // Baqueta
                 ctx.strokeStyle = '#d97706';
                 ctx.lineWidth = 5;
                 ctx.beginPath();
@@ -2039,7 +1984,6 @@
                 this.timerAccum = 0;
                 this.clashActive = false;
 
-                // Actualizar HUD con iconos y nombres de los luchadores seleccionados
                 document.getElementById('p1NameHUD').textContent = this.p1.name;
                 document.getElementById('p1NameHUD').className = `font-anime text-lg sm:text-2xl tracking-wider ${this.p1.cfg.textClass} text-stroke-sm`;
                 document.getElementById('p1Avatar').innerHTML = `<span class="text-2xl sm:text-3xl">${this.p1.cfg.icon}</span>`;
@@ -2607,7 +2551,7 @@
 
         const game = new GameManager();
 
-        // Renderizar cuadrículas de selección de los 8 personajes para J1 y J2/CPU
+        // Renderizar cuadrículas compactas de selección de los 8 personajes para J1 y J2/CPU
         function renderRosterGrids() {
             const p1Grid = document.getElementById('p1RosterGrid');
             const p2Grid = document.getElementById('p2RosterGrid');
@@ -2618,14 +2562,14 @@
                 // Botón Jugador 1
                 const isSelectedP1 = game.p1Choice === char.id;
                 const btn1 = document.createElement('button');
-                btn1.className = `flex flex-col items-center justify-center p-1.5 rounded-xl border-2 transition cursor-pointer ${
+                btn1.className = `flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border-2 transition cursor-pointer ${
                     isSelectedP1
-                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_15px_rgba(56,189,248,0.5)] scale-105`
-                        : 'border-slate-800 bg-slate-950/70 hover:border-slate-600 opacity-80 hover:opacity-100'
+                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_12px_rgba(56,189,248,0.5)]`
+                        : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-80 hover:opacity-100'
                 }`;
                 btn1.innerHTML = `
-                    <span class="text-xl sm:text-2xl">${char.icon}</span>
-                    <span class="font-anime text-[11px] sm:text-xs tracking-wide mt-0.5 ${isSelectedP1 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
+                    <span class="text-base sm:text-xl leading-none">${char.icon}</span>
+                    <span class="font-anime text-[10px] sm:text-xs tracking-wide mt-0.5 leading-none ${isSelectedP1 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
                 `;
                 btn1.addEventListener('click', () => {
                     game.p1Choice = char.id;
@@ -2636,14 +2580,14 @@
                 // Botón Jugador 2 / CPU
                 const isSelectedP2 = game.p2Choice === char.id;
                 const btn2 = document.createElement('button');
-                btn2.className = `flex flex-col items-center justify-center p-1.5 rounded-xl border-2 transition cursor-pointer ${
+                btn2.className = `flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border-2 transition cursor-pointer ${
                     isSelectedP2
-                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_15px_rgba(168,85,247,0.5)] scale-105`
-                        : 'border-slate-800 bg-slate-950/70 hover:border-slate-600 opacity-80 hover:opacity-100'
+                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_12px_rgba(168,85,247,0.5)]`
+                        : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-80 hover:opacity-100'
                 }`;
                 btn2.innerHTML = `
-                    <span class="text-xl sm:text-2xl">${char.icon}</span>
-                    <span class="font-anime text-[11px] sm:text-xs tracking-wide mt-0.5 ${isSelectedP2 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
+                    <span class="text-base sm:text-xl leading-none">${char.icon}</span>
+                    <span class="font-anime text-[10px] sm:text-xs tracking-wide mt-0.5 leading-none ${isSelectedP2 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
                 `;
                 btn2.addEventListener('click', () => {
                     game.p2Choice = char.id;
@@ -2658,16 +2602,16 @@
 
             const b1 = document.getElementById('p1SelectedBadge');
             b1.textContent = c1.name;
-            b1.className = `text-xs font-anime tracking-wider ${c1.badgeBg} text-white px-2.5 py-0.5 rounded-full`;
+            b1.className = `text-[10px] font-anime tracking-wider ${c1.badgeBg} text-white px-2 py-0.2 rounded-full`;
 
             const b2 = document.getElementById('p2SelectedBadge');
             b2.textContent = c2.name;
-            b2.className = `text-xs font-anime tracking-wider ${c2.badgeBg} text-white px-2.5 py-0.5 rounded-full`;
+            b2.className = `text-[10px] font-anime tracking-wider ${c2.badgeBg} text-white px-2 py-0.2 rounded-full`;
 
             document.getElementById('matchupPreview').innerHTML = `
-                <span class="${c1.textClass} font-bold">${c1.name}</span> <span class="text-slate-400 text-[11px]">${c1.ultName}</span>
-                <span class="text-amber-400 font-anime text-base mx-1.5">VS</span>
-                <span class="${c2.textClass} font-bold">${c2.name}</span> <span class="text-slate-400 text-[11px]">${c2.ultName}</span>
+                <span class="${c1.textClass} font-bold">${c1.name}</span>
+                <span class="text-amber-400 font-anime text-sm mx-1">VS</span>
+                <span class="${c2.textClass} font-bold">${c2.name}</span>
             `;
         }
 
@@ -2676,16 +2620,16 @@
         // Eventos UI del Menú
         document.getElementById('mode1P').addEventListener('click', () => {
             game.mode = '1P';
-            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-amber-200 cursor-pointer transition';
-            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-transparent cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.remove('opacity-40', 'pointer-events-none');
             document.getElementById('p2ColumnTitle').textContent = '4. Rival (CPU)';
         });
 
         document.getElementById('mode2P').addEventListener('click', () => {
             game.mode = '2P';
-            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-amber-200 cursor-pointer transition';
-            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-transparent cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.add('opacity-40', 'pointer-events-none');
             document.getElementById('p2ColumnTitle').textContent = '4. Jugador 2';
         });
@@ -2694,9 +2638,9 @@
             btn.addEventListener('click', () => {
                 game.difficulty = btn.getAttribute('data-diff');
                 document.querySelectorAll('.diff-btn').forEach(b => {
-                    b.className = 'diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2 rounded-lg text-xs cursor-pointer transition';
+                    b.className = 'diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition';
                 });
-                btn.className = 'diff-btn bg-purple-600 text-white font-bold py-2 px-2 rounded-lg text-xs border border-purple-300 cursor-pointer transition';
+                btn.className = 'diff-btn bg-purple-600 text-white font-bold py-1 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition';
             });
         });
 
