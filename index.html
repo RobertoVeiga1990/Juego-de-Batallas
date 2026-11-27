@@ -12,12 +12,11 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
-            touch-action: none;
         }
 
-        /* Permitir desplazamiento táctil vertical dentro del menú si la pantalla es muy pequeña */
-        #mainMenu, #mainMenu * {
-            touch-action: pan-y;
+        /* Solo bloquear gestos táctiles del navegador durante el combate */
+        body.in-battle, body.in-battle * {
+            touch-action: none;
         }
 
         body, html {
@@ -31,6 +30,18 @@
             font-family: 'Chakra Petch', sans-serif;
             color: white;
             overscroll-behavior: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Permitir desplazamiento vertical fluido en el menú para móvil y tablet */
+        #mainMenu {
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
         }
 
         .font-anime {
@@ -49,7 +60,7 @@
         }
 
         .touch-btn {
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.68);
             backdrop-filter: blur(6px);
             border: 2.5px solid rgba(255, 255, 255, 0.35);
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.15);
@@ -101,80 +112,80 @@
     <!-- CANVAS PRINCIPAL DEL JUEGO -->
     <canvas id="gameCanvas"></canvas>
 
-    <!-- AVISO AMIGABLE SI LA TABLET ESTÁ EN VERTICAL -->
-    <div id="portraitBanner" class="hidden fixed top-12 inset-x-3 z-50 bg-amber-500/95 text-slate-950 px-4 py-2 rounded-xl shadow-xl border-2 border-white flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+    <!-- AVISO AMIGABLE SI EL DISPOSITIVO ESTÁ EN VERTICAL -->
+    <div id="portraitBanner" class="hidden fixed top-12 inset-x-3 z-50 bg-amber-500/95 text-slate-950 px-3 py-2 rounded-xl shadow-xl border-2 border-white flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
         <div class="flex items-center gap-2">
-            <span class="text-xl">📱🔄</span>
-            <span>¡Gira tu tablet a horizontal para una mejor experiencia de combate!</span>
+            <span class="text-lg">📱🔄</span>
+            <span>Gira tu móvil o tablet a horizontal para jugar más cómodo.</span>
         </div>
-        <button id="btnDismissPortrait" class="bg-slate-950 text-white px-2.5 py-1 rounded-lg text-xs">OK</button>
+        <button id="btnDismissPortrait" class="bg-slate-950 text-white px-2.5 py-1 rounded-lg text-xs shrink-0 cursor-pointer">OK</button>
     </div>
 
-    <!-- BOTÓN SUPERIOR DE AUDIO, CONTROLES TÁCTILES Y MENÚ -->
-    <div class="fixed top-2 right-2 z-50 flex gap-2">
-        <button id="btnToggleTouchUI" class="hidden bg-slate-900/85 hover:bg-slate-800 border border-cyan-400/60 text-cyan-300 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 shadow-lg cursor-pointer">
+    <!-- BOTONES SUPERIORES DE AUDIO, CONTROLES TÁCTILES Y SALIR -->
+    <div class="fixed top-2 right-2 z-50 flex gap-1.5 sm:gap-2">
+        <button id="btnToggleTouchUI" class="hidden bg-slate-900/85 hover:bg-slate-800 border border-cyan-400/60 text-cyan-300 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 shadow-lg cursor-pointer">
             <span>🎮</span> <span id="touchToggleLabel">Táctil: ON</span>
         </button>
-        <button id="btnToggleAudio" class="bg-slate-900/80 hover:bg-slate-800 border border-amber-400/50 text-amber-300 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 shadow-lg cursor-pointer">
+        <button id="btnToggleAudio" class="bg-slate-900/80 hover:bg-slate-800 border border-amber-400/50 text-amber-300 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1 shadow-lg cursor-pointer">
             <span id="audioIcon">🔊</span> <span class="hidden sm:inline">Sonido</span>
         </button>
-        <button id="btnPauseMenu" class="hidden bg-slate-900/80 hover:bg-slate-800 border border-rose-400/50 text-rose-300 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold shadow-lg cursor-pointer">
+        <button id="btnPauseMenu" class="hidden bg-slate-900/80 hover:bg-slate-800 border border-rose-400/50 text-rose-300 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold shadow-lg cursor-pointer">
             ✖ Salir
         </button>
     </div>
 
     <!-- HUD DE COMBATE -->
-    <div id="battleHUD" class="hidden fixed top-0 inset-x-0 z-20 px-3 pt-2 sm:px-8 sm:pt-4 pointer-events-none">
+    <div id="battleHUD" class="hidden fixed top-0 inset-x-0 z-20 px-2 pt-2 sm:px-8 sm:pt-4 pointer-events-none">
         <div class="max-w-6xl mx-auto flex items-start justify-between gap-2 sm:gap-6">
-            
+
             <!-- JUGADOR 1 -->
             <div class="flex-1 flex flex-col">
-                <div class="flex items-center gap-2 mb-1">
-                    <div id="p1Avatar" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 border-amber-400 bg-pink-600 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
-                        <span class="font-anime text-xl sm:text-2xl text-white">BUU</span>
+                <div class="flex items-center gap-1.5 sm:gap-2 mb-1">
+                    <div id="p1Avatar" class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl border-2 border-amber-400 bg-pink-600 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+                        <span class="text-xl sm:text-2xl">🩷</span>
                     </div>
-                    <div class="flex-1">
-                        <div class="flex justify-between items-baseline">
-                            <span id="p1NameHUD" class="font-anime text-lg sm:text-2xl tracking-wider text-pink-300 text-stroke-sm">KID BUU</span>
-                            <span id="p1ComboText" class="hidden font-anime text-base sm:text-xl text-amber-400 text-stroke-sm">2 HITS!</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-baseline gap-1">
+                            <span id="p1NameHUD" class="font-anime text-base sm:text-2xl tracking-wider text-pink-300 text-stroke-sm truncate">KID BUU</span>
+                            <span id="p1ComboText" class="hidden font-anime text-sm sm:text-xl text-amber-400 text-stroke-sm shrink-0">2 HITS!</span>
                         </div>
-                        <div class="w-full h-4 sm:h-5 bg-slate-950/90 rounded-full p-0.5 border border-slate-500 shadow-inner overflow-hidden">
+                        <div class="w-full h-3.5 sm:h-5 bg-slate-950/90 rounded-full p-0.5 border border-slate-500 shadow-inner overflow-hidden">
                             <div id="p1HealthBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-lime-400 to-yellow-300 transition-all duration-100" style="width: 100%;"></div>
                         </div>
                         <div class="w-4/5 h-2 sm:h-2.5 bg-slate-950/90 rounded-full p-0.5 border border-cyan-800 mt-1 overflow-hidden">
-                            <div id="p1KiBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-white transition-all duration-75" style="width: 30%;"></div>
+                            <div id="p1KiBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-white transition-all duration-75" style="width: 35%;"></div>
                         </div>
-                        <div id="p1KiLabel" class="text-[10px] sm:text-xs font-bold text-cyan-300 mt-0.5 tracking-wider">KI: 35%</div>
+                        <div id="p1KiLabel" class="text-[9px] sm:text-xs font-bold text-cyan-300 mt-0.5 tracking-wider">KI: 35%</div>
                     </div>
                 </div>
             </div>
 
             <!-- TEMPORIZADOR CENTRAL -->
-            <div class="flex flex-col items-center justify-center shrink-0 pt-1">
-                <div class="bg-slate-950/90 border-2 border-amber-400 rounded-2xl px-3 py-1 sm:px-5 sm:py-1.5 shadow-[0_0_20px_rgba(251,191,36,0.4)]">
-                    <span id="timerText" class="font-anime text-2xl sm:text-4xl text-amber-300">99</span>
+            <div class="flex flex-col items-center justify-center shrink-0 pt-0.5">
+                <div class="bg-slate-950/90 border-2 border-amber-400 rounded-2xl px-2.5 py-0.5 sm:px-5 sm:py-1.5 shadow-[0_0_20px_rgba(251,191,36,0.4)]">
+                    <span id="timerText" class="font-anime text-xl sm:text-4xl text-amber-300">99</span>
                 </div>
-                <span class="text-[10px] font-bold tracking-widest text-amber-200/80 mt-0.5 uppercase">Arena Multiverso</span>
+                <span class="hidden sm:inline text-[10px] font-bold tracking-widest text-amber-200/80 mt-0.5 uppercase">Arena Multiverso</span>
             </div>
 
             <!-- JUGADOR 2 / CPU -->
             <div class="flex-1 flex flex-col items-end">
-                <div class="flex flex-row-reverse items-center gap-2 mb-1 w-full">
-                    <div id="p2Avatar" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 border-purple-400 bg-purple-700 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
-                        <span class="font-anime text-xl sm:text-2xl text-white">BILLS</span>
+                <div class="flex flex-row-reverse items-center gap-1.5 sm:gap-2 mb-1 w-full">
+                    <div id="p2Avatar" class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl border-2 border-purple-400 bg-purple-700 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+                        <span class="text-xl sm:text-2xl">🐱</span>
                     </div>
-                    <div class="flex-1 flex flex-col items-end">
-                        <div class="flex flex-row-reverse justify-between items-baseline w-full">
-                            <span id="p2NameHUD" class="font-anime text-lg sm:text-2xl tracking-wider text-purple-300 text-stroke-sm">BILLS (CPU)</span>
-                            <span id="p2ComboText" class="hidden font-anime text-base sm:text-xl text-amber-400 text-stroke-sm">2 HITS!</span>
+                    <div class="flex-1 min-w-0 flex flex-col items-end">
+                        <div class="flex flex-row-reverse justify-between items-baseline gap-1 w-full">
+                            <span id="p2NameHUD" class="font-anime text-base sm:text-2xl tracking-wider text-purple-300 text-stroke-sm truncate">BILLS (CPU)</span>
+                            <span id="p2ComboText" class="hidden font-anime text-sm sm:text-xl text-amber-400 text-stroke-sm shrink-0">2 HITS!</span>
                         </div>
-                        <div class="w-full h-4 sm:h-5 bg-slate-950/90 rounded-full p-0.5 border border-slate-500 shadow-inner overflow-hidden flex justify-end">
+                        <div class="w-full h-3.5 sm:h-5 bg-slate-950/90 rounded-full p-0.5 border border-slate-500 shadow-inner overflow-hidden flex justify-end">
                             <div id="p2HealthBar" class="h-full rounded-full bg-gradient-to-l from-emerald-500 via-lime-400 to-yellow-300 transition-all duration-100" style="width: 100%;"></div>
                         </div>
                         <div class="w-4/5 h-2 sm:h-2.5 bg-slate-950/90 rounded-full p-0.5 border border-purple-800 mt-1 overflow-hidden flex justify-end">
-                            <div id="p2KiBar" class="h-full rounded-full bg-gradient-to-l from-fuchsia-600 via-purple-400 to-white transition-all duration-75" style="width: 30%;"></div>
+                            <div id="p2KiBar" class="h-full rounded-full bg-gradient-to-l from-fuchsia-600 via-purple-400 to-white transition-all duration-75" style="width: 35%;"></div>
                         </div>
-                        <div id="p2KiLabel" class="text-[10px] sm:text-xs font-bold text-purple-300 mt-0.5 tracking-wider">KI: 35%</div>
+                        <div id="p2KiLabel" class="text-[9px] sm:text-xs font-bold text-purple-300 mt-0.5 tracking-wider">KI: 35%</div>
                     </div>
                 </div>
             </div>
@@ -184,81 +195,86 @@
 
     <!-- ANUNCIO CENTRAL DE COMBATE -->
     <div id="centerBanner" class="hidden fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-center px-4">
-        <h2 id="bannerTitle" class="font-anime text-5xl sm:text-8xl text-amber-400 text-stroke text-center transform scale-100 transition-transform">
-            ¡A PELEAR!
-        </h2>
-        <p id="bannerSub" class="font-bold text-base sm:text-2xl text-white bg-black/75 px-4 py-1.5 rounded-full border border-amber-400/60 mt-2 text-center"></p>
+        <h2 id="bannerTitle" class="font-anime text-5xl sm:text-8xl text-amber-400 text-stroke text-center transform scale-100 transition-transform"></h2>
+        <p id="bannerSub" class="hidden font-bold text-xs sm:text-xl text-white bg-slate-950/85 border border-amber-400/60 px-4 py-1.5 rounded-full mt-2 text-center shadow-lg"></p>
     </div>
 
-    <!-- MENÚ PRINCIPAL ULTRA-COMPACTO PARA TABLET (TODO VISIBLE EN UNA SOLA PANTALLA) -->
-    <div id="mainMenu" class="fixed inset-0 z-40 flex items-center justify-center p-1.5 sm:p-2 bg-slate-950/92 backdrop-blur-md overflow-y-auto">
-        <div class="max-w-5xl w-full max-h-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-2xl p-2 sm:p-3 shadow-[0_0_40px_rgba(168,85,247,0.45)] flex flex-col justify-between gap-1.5">
-            
-            <!-- Cabecera + Botón de Inicio Rápido Arriba también -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5 pr-20 sm:pr-24">
-                <h1 class="font-anime text-xl sm:text-3xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400">
-                    ⚔️ BATALLA DE LEYENDAS (8 LUCHADORES)
-                </h1>
-                <div id="matchupPreview" class="text-[11px] sm:text-xs text-slate-300 bg-slate-950/90 px-2.5 py-1 rounded-lg border border-slate-800">
-                    <span class="text-pink-400 font-bold">KID BUU</span> <span class="text-amber-400 font-anime mx-1">VS</span> <span class="text-purple-400 font-bold">BILLS</span>
+    <!-- MENÚ PRINCIPAL ADAPTADO A MÓVIL Y TABLET -->
+    <div id="mainMenu" class="fixed inset-0 z-40 overflow-y-auto bg-slate-950/95 backdrop-blur-md p-2 sm:p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="max-w-5xl w-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-2xl p-2.5 sm:p-4 shadow-[0_0_40px_rgba(168,85,247,0.45)] flex flex-col gap-2">
+
+                <!-- Cabecera + Botón de Inicio Rápido Arriba -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 pr-12 sm:pr-24">
+                    <div>
+                        <h1 class="font-anime text-xl sm:text-3xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 leading-none">
+                            ⚔️ BATALLA DE LEYENDAS
+                        </h1>
+                        <div id="matchupPreview" class="text-[11px] sm:text-xs text-slate-300 mt-1">
+                            <span class="text-pink-400 font-bold">KID BUU</span> <span class="text-amber-400 font-anime mx-1">VS</span> <span class="text-purple-400 font-bold">BILLS</span>
+                        </div>
+                    </div>
+                    <button id="btnStartFightTop" class="py-1.5 px-4 rounded-xl font-anime text-lg sm:text-xl tracking-wider text-slate-950 bg-gradient-to-r from-amber-400 to-yellow-300 shadow-lg active:scale-95 transition cursor-pointer">
+                        🔥 ¡PELEAR!
+                    </button>
                 </div>
+
+                <!-- Fila 1: Modo y Dificultad -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">1. Modo:</span>
+                        <div class="grid grid-cols-2 gap-1 flex-1">
+                            <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition">
+                                👤 1J vs CPU
+                            </button>
+                            <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition">
+                                👥 2 Jugadores
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="difficultyBox" class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">2. Nivel:</span>
+                        <div class="grid grid-cols-3 gap-1 flex-1">
+                            <button data-diff="easy" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
+                                Fácil
+                            </button>
+                            <button data-diff="normal" class="diff-btn bg-purple-600 text-white font-bold py-1.5 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition">
+                                Normal
+                            </button>
+                            <button data-diff="god" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
+                                Dios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Selección de Luchador J1 y Rival J2/CPU -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <!-- Columna Jugador 1 -->
+                    <div class="bg-slate-900/75 border border-cyan-500/40 rounded-xl p-2">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider">3. Jugador 1 (Tú)</span>
+                            <span id="p1SelectedBadge" class="text-[10px] font-anime tracking-wider bg-pink-600 text-white px-2 py-0.5 rounded-full">KID BUU</span>
+                        </div>
+                        <div id="p1RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
+                    </div>
+
+                    <!-- Columna Jugador 2 / CPU -->
+                    <div class="bg-slate-900/75 border border-purple-500/40 rounded-xl p-2">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span id="p2ColumnTitle" class="text-[10px] font-bold text-purple-300 uppercase tracking-wider">4. Rival (CPU)</span>
+                            <span id="p2SelectedBadge" class="text-[10px] font-anime tracking-wider bg-purple-600 text-white px-2 py-0.5 rounded-full">BILLS</span>
+                        </div>
+                        <div id="p2RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- Botón Iniciar inferior grande -->
+                <button id="btnStartFight" class="w-full py-2.5 sm:py-3 rounded-xl font-anime text-xl sm:text-3xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_20px_rgba(251,191,36,0.75)] transform active:scale-95 transition cursor-pointer">
+                    🔥 ¡COMENZAR BATALLA! 🔥
+                </button>
             </div>
-
-            <!-- Fila 1: Modo y Dificultad en una sola barra compacta -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">1. Modo:</span>
-                    <div class="grid grid-cols-2 gap-1 flex-1">
-                        <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition">
-                            👤 1J vs CPU
-                        </button>
-                        <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition">
-                            👥 2 Jugadores
-                        </button>
-                    </div>
-                </div>
-
-                <div id="difficultyBox" class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">2. Nivel:</span>
-                    <div class="grid grid-cols-3 gap-1 flex-1">
-                        <button data-diff="easy" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
-                            Fácil
-                        </button>
-                        <button data-diff="normal" class="diff-btn bg-purple-600 text-white font-bold py-1 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition">
-                            Normal
-                        </button>
-                        <button data-diff="god" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
-                            Dios
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fila 2: Selección de Luchador J1 y Rival J2/CPU -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                <!-- Columna Jugador 1 -->
-                <div class="bg-slate-900/75 border border-cyan-500/40 rounded-xl p-1.5">
-                    <div class="flex justify-between items-center mb-1">
-                        <span class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider">3. Jugador 1 (Tú)</span>
-                        <span id="p1SelectedBadge" class="text-[10px] font-anime tracking-wider bg-pink-600 text-white px-2 py-0.2 rounded-full">KID BUU</span>
-                    </div>
-                    <div id="p1RosterGrid" class="grid grid-cols-4 gap-1"></div>
-                </div>
-
-                <!-- Columna Jugador 2 / CPU -->
-                <div class="bg-slate-900/75 border border-purple-500/40 rounded-xl p-1.5">
-                    <div class="flex justify-between items-center mb-1">
-                        <span id="p2ColumnTitle" class="text-[10px] font-bold text-purple-300 uppercase tracking-wider">4. Rival (CPU)</span>
-                        <span id="p2SelectedBadge" class="text-[10px] font-anime tracking-wider bg-purple-600 text-white px-2 py-0.2 rounded-full">BILLS</span>
-                    </div>
-                    <div id="p2RosterGrid" class="grid grid-cols-4 gap-1"></div>
-                </div>
-            </div>
-
-            <!-- Botón Iniciar siempre visible abajo -->
-            <button id="btnStartFight" class="w-full py-2 sm:py-2.5 rounded-xl font-anime text-xl sm:text-3xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_20px_rgba(251,191,36,0.75)] transform active:scale-95 transition cursor-pointer shrink-0">
-                🔥 ¡COMENZAR BATALLA! 🔥
-            </button>
         </div>
     </div>
 
@@ -279,84 +295,107 @@
         </div>
     </div>
 
-    <!-- CONTROLES TÁCTILES: MODO 1 JUGADOR -->
-    <div id="touchControls1P" class="hidden fixed inset-x-0 bottom-3 z-30 px-4 sm:px-8 flex justify-between items-end pointer-events-none">
+    <!-- CONTROLES TÁCTILES: MODO 1 JUGADOR (RESPONSIVE PARA MÓVIL Y TABLET) -->
+    <div id="touchControls1P" class="hidden fixed inset-x-0 bottom-2 sm:bottom-4 z-30 px-2 sm:px-8 flex justify-between items-end pointer-events-none">
+        <!-- Joystick Izquierdo -->
         <div class="pointer-events-auto flex flex-col items-center gap-1">
-            <div id="virtualJoystick" class="joystick-base relative w-36 h-36 sm:w-44 sm:h-44 rounded-full flex items-center justify-center">
-                <span class="absolute top-2 text-xs text-white/40 font-bold">▲ SALTAR</span>
-                <span class="absolute bottom-2 text-xs text-amber-300/60 font-bold">▼ CUBRIR</span>
-                <span class="absolute left-3 text-sm text-white/40 font-bold">◀</span>
-                <span class="absolute right-3 text-sm text-white/40 font-bold">▶</span>
-                <div id="joystickStick" class="joystick-stick w-14 h-14 sm:w-16 sm:h-16 rounded-full"></div>
+            <div id="virtualJoystick" class="joystick-base relative w-28 h-28 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full flex items-center justify-center">
+                <span class="absolute top-1.5 sm:top-2 text-[9px] sm:text-xs text-white/45 font-bold">▲ SALTAR</span>
+                <span class="absolute bottom-1.5 sm:bottom-2 text-[9px] sm:text-xs text-amber-300/65 font-bold">▼ CUBRIR</span>
+                <span class="absolute left-2 sm:left-3 text-xs sm:text-sm text-white/45 font-bold">◀</span>
+                <span class="absolute right-2 sm:right-3 text-xs sm:text-sm text-white/45 font-bold">▶</span>
+                <div id="joystickStick" class="joystick-stick w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full"></div>
             </div>
         </div>
 
-        <div class="pointer-events-auto flex flex-col items-end gap-2.5">
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <button data-player="1" data-action="dash" class="touch-btn w-16 h-16 sm:w-20 sm:h-20 rounded-full border-cyan-400/70 text-cyan-200 flex-col">
-                    <span class="text-lg sm:text-xl">💨</span>
-                    <span class="text-[9px] sm:text-[10px] tracking-tighter">TELETRANSP.</span>
+        <!-- Botones de Acción Derechos -->
+        <div class="pointer-events-auto flex flex-col items-end gap-1.5 sm:gap-2.5">
+            <div class="flex items-center gap-1.5 sm:gap-3">
+                <button data-player="1" data-action="dash" class="touch-btn w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full border-cyan-400/70 text-cyan-200 flex-col">
+                    <span class="text-sm sm:text-xl">💨</span>
+                    <span class="text-[8px] sm:text-[10px] tracking-tighter">TELETR.</span>
                 </button>
-                <button data-player="1" data-action="charge" class="touch-btn w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-blue-950/75 border-sky-400 text-sky-200 flex-col">
-                    <span class="text-lg sm:text-xl">⚡</span>
-                    <span class="text-[10px] sm:text-xs">CARGAR</span>
+                <button data-player="1" data-action="charge" class="touch-btn w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-blue-950/75 border-sky-400 text-sky-200 flex-col">
+                    <span class="text-sm sm:text-xl">⚡</span>
+                    <span class="text-[8px] sm:text-xs">CARGAR</span>
                 </button>
-                <button id="btnUltTouchP1" data-player="1" data-action="ultimate" class="touch-btn w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-amber-950/75 border-amber-400 text-amber-200 flex-col">
-                    <span class="text-xl sm:text-2xl">🔥</span>
-                    <span class="text-[10px] sm:text-xs font-extrabold">DEFINITIVO</span>
+                <button id="btnUltTouchP1" data-player="1" data-action="ultimate" class="touch-btn w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-amber-950/75 border-amber-400 text-amber-200 flex-col">
+                    <span class="text-base sm:text-2xl">🔥</span>
+                    <span class="text-[8px] sm:text-xs font-extrabold">DEFINITIVO</span>
                 </button>
             </div>
-            <div class="flex items-center gap-3 sm:gap-4 pr-2">
-                <button data-player="1" data-action="blast" class="touch-btn w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-purple-950/80 border-purple-400 text-purple-200 flex-col">
-                    <span class="text-2xl sm:text-3xl">🔮</span>
-                    <span class="text-xs sm:text-sm font-extrabold">PODER</span>
+            <div class="flex items-center gap-2 sm:gap-4 pr-1 sm:pr-2">
+                <button data-player="1" data-action="blast" class="touch-btn w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-purple-950/80 border-purple-400 text-purple-200 flex-col">
+                    <span class="text-lg sm:text-3xl">🔮</span>
+                    <span class="text-[9px] sm:text-sm font-extrabold">PODER</span>
                 </button>
-                <button data-player="1" data-action="attack" class="touch-btn w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-rose-950/85 border-rose-400 text-rose-100 flex-col shadow-[0_0_20px_rgba(244,63,94,0.4)]">
-                    <span class="text-3xl sm:text-4xl">👊</span>
-                    <span class="text-sm sm:text-base font-extrabold">GOLPE</span>
+                <button data-player="1" data-action="attack" class="touch-btn w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full bg-rose-950/85 border-rose-400 text-rose-100 flex-col shadow-[0_0_20px_rgba(244,63,94,0.4)]">
+                    <span class="text-xl sm:text-4xl">👊</span>
+                    <span class="text-[10px] sm:text-base font-extrabold">GOLPE</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- CONTROLES TÁCTILES: MODO 2 JUGADORES EN MISMA TABLET -->
-    <div id="touchControls2P" class="hidden fixed inset-x-0 bottom-2 z-30 px-2 sm:px-4 flex justify-between items-end pointer-events-none">
-        <div class="pointer-events-auto flex items-end gap-1.5 bg-pink-950/35 p-2 rounded-2xl border border-pink-400/30">
-            <div class="grid grid-cols-3 gap-1 w-28 h-28 sm:w-32 sm:h-32">
+    <!-- CONTROLES TÁCTILES: MODO 2 JUGADORES EN MISMA PANTALLA -->
+    <div id="touchControls2P" class="hidden fixed inset-x-0 bottom-2 z-30 px-1 sm:px-4 flex justify-between items-end pointer-events-none">
+        <!-- Controles Jugador 1 (Izquierda) -->
+        <div class="pointer-events-auto flex items-end gap-1 sm:gap-1.5 bg-pink-950/35 p-1 sm:p-2 rounded-2xl border border-pink-400/30">
+            <div class="grid grid-cols-3 gap-1 w-[84px] h-[84px] sm:w-32 sm:h-32">
                 <div></div>
-                <button data-player="1" data-action="up" class="touch-btn rounded-lg text-base text-white">▲</button>
+                <button data-player="1" data-action="up" class="touch-btn rounded-lg text-xs sm:text-base text-white">▲</button>
                 <button data-player="1" data-action="dash" class="touch-btn rounded-lg text-[9px] text-cyan-300">💨</button>
-                <button data-player="1" data-action="left" class="touch-btn rounded-lg text-base text-white">◀</button>
+                <button data-player="1" data-action="left" class="touch-btn rounded-lg text-xs sm:text-base text-white">◀</button>
                 <button data-player="1" data-action="block" class="touch-btn rounded-lg text-xs text-amber-300">🛡️</button>
-                <button data-player="1" data-action="right" class="touch-btn rounded-lg text-base text-white">▶</button>
+                <button data-player="1" data-action="right" class="touch-btn rounded-lg text-xs sm:text-base text-white">▶</button>
             </div>
-            <div class="grid grid-cols-2 gap-1.5">
-                <button data-player="1" data-action="charge" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-cyan-200 flex-col"><span>⚡</span><span>KI+</span></button>
-                <button id="btnUltSplitP1" data-player="1" data-action="ultimate" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-amber-200 flex-col"><span>🔥</span><span>ULT</span></button>
-                <button data-player="1" data-action="attack" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-rose-200 flex-col"><span>👊</span><span>GOLPE</span></button>
-                <button data-player="1" data-action="blast" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-purple-200 flex-col"><span>🔮</span><span>PODER</span></button>
+            <div class="grid grid-cols-2 gap-1 sm:gap-1.5">
+                <button data-player="1" data-action="charge" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-cyan-200 flex-col"><span>⚡</span><span>KI+</span></button>
+                <button id="btnUltSplitP1" data-player="1" data-action="ultimate" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-amber-200 flex-col"><span>🔥</span><span>ULT</span></button>
+                <button data-player="1" data-action="attack" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-rose-200 flex-col"><span>👊</span><span>GOLPE</span></button>
+                <button data-player="1" data-action="blast" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-purple-200 flex-col"><span>🔮</span><span>PODER</span></button>
             </div>
         </div>
 
-        <div class="pointer-events-auto flex items-end gap-1.5 bg-purple-950/35 p-2 rounded-2xl border border-purple-400/30">
-            <div class="grid grid-cols-2 gap-1.5">
-                <button data-player="2" data-action="charge" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-cyan-200 flex-col"><span>⚡</span><span>KI+</span></button>
-                <button id="btnUltSplitP2" data-player="2" data-action="ultimate" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-amber-200 flex-col"><span>🔥</span><span>ULT</span></button>
-                <button data-player="2" data-action="attack" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-rose-200 flex-col"><span>👊</span><span>GOLPE</span></button>
-                <button data-player="2" data-action="blast" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-purple-200 flex-col"><span>🔮</span><span>PODER</span></button>
+        <!-- Controles Jugador 2 (Derecha) -->
+        <div class="pointer-events-auto flex items-end gap-1 sm:gap-1.5 bg-purple-950/35 p-1 sm:p-2 rounded-2xl border border-purple-400/30">
+            <div class="grid grid-cols-2 gap-1 sm:gap-1.5">
+                <button data-player="2" data-action="charge" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-cyan-200 flex-col"><span>⚡</span><span>KI+</span></button>
+                <button id="btnUltSplitP2" data-player="2" data-action="ultimate" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-amber-200 flex-col"><span>🔥</span><span>ULT</span></button>
+                <button data-player="2" data-action="attack" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-rose-200 flex-col"><span>👊</span><span>GOLPE</span></button>
+                <button data-player="2" data-action="blast" class="touch-btn w-9 h-9 sm:w-14 sm:h-14 rounded-xl text-[8px] sm:text-[10px] text-purple-200 flex-col"><span>🔮</span><span>PODER</span></button>
             </div>
-            <div class="grid grid-cols-3 gap-1 w-28 h-28 sm:w-32 sm:h-32">
+            <div class="grid grid-cols-3 gap-1 w-[84px] h-[84px] sm:w-32 sm:h-32">
                 <div></div>
-                <button data-player="2" data-action="up" class="touch-btn rounded-lg text-base text-white">▲</button>
+                <button data-player="2" data-action="up" class="touch-btn rounded-lg text-xs sm:text-base text-white">▲</button>
                 <button data-player="2" data-action="dash" class="touch-btn rounded-lg text-[9px] text-cyan-300">💨</button>
-                <button data-player="2" data-action="left" class="touch-btn rounded-lg text-base text-white">◀</button>
+                <button data-player="2" data-action="left" class="touch-btn rounded-lg text-xs sm:text-base text-white">◀</button>
                 <button data-player="2" data-action="block" class="touch-btn rounded-lg text-xs text-amber-300">🛡️</button>
-                <button data-player="2" data-action="right" class="touch-btn rounded-lg text-base text-white">▶</button>
+                <button data-player="2" data-action="right" class="touch-btn rounded-lg text-xs sm:text-base text-white">▶</button>
             </div>
         </div>
     </div>
 
     <script>
+        /**
+         * ============================================================================
+         * COMPATIBILIDAD: POLYFILL DE roundRect PARA TABLETS/IPADS ANTIGUOS
+         * ============================================================================
+         */
+        if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+                const radius = typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 0);
+                const rad = Math.min(radius, w / 2, h / 2);
+                this.moveTo(x + rad, y);
+                this.arcTo(x + w, y, x + w, y + h, rad);
+                this.arcTo(x + w, y + h, x, y + h, rad);
+                this.arcTo(x, y + h, x, y, rad);
+                this.arcTo(x, y, x + w, y, rad);
+                this.closePath();
+                return this;
+            };
+        }
+
         /**
          * ============================================================================
          * BASE DE DATOS DE LOS 8 LUCHADORES DEL MULTIVERSO
@@ -535,7 +574,7 @@
 
         /**
          * ============================================================================
-         * SISTEMA DE AUDIO SINTETIZADO (WEB AUDIO API)
+         * SISTEMA DE AUDIO SINTETIZADO (WEB AUDIO API CON PROTECCIÓN DE ERRORES)
          * ============================================================================
          */
         class SoundEngine {
@@ -547,14 +586,18 @@
             }
 
             init() {
-                if (!this.ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (AudioCtx) {
-                        this.ctx = new AudioCtx();
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) {
+                            this.ctx = new AudioCtx();
+                        }
                     }
-                }
-                if (this.ctx && this.ctx.state === 'suspended') {
-                    this.ctx.resume();
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume().catch(() => {});
+                    }
+                } catch (e) {
+                    // Ignorar si el navegador restringe Web Audio
                 }
             }
 
@@ -572,144 +615,158 @@
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = heavy ? 'sawtooth' : 'triangle';
-                osc.frequency.setValueAtTime(heavy ? 160 : 230, now);
-                osc.frequency.exponentialRampToValueAtTime(38, now + (heavy ? 0.22 : 0.12));
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = heavy ? 'sawtooth' : 'triangle';
+                    osc.frequency.setValueAtTime(heavy ? 160 : 230, now);
+                    osc.frequency.exponentialRampToValueAtTime(38, now + (heavy ? 0.22 : 0.12));
 
-                gain.gain.setValueAtTime(heavy ? 0.35 : 0.22, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.23 : 0.13));
+                    gain.gain.setValueAtTime(heavy ? 0.35 : 0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.23 : 0.13));
 
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + (heavy ? 0.24 : 0.14));
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + (heavy ? 0.24 : 0.14));
+                } catch (e) {}
             }
 
             playBlock() {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(520, now);
-                osc.frequency.exponentialRampToValueAtTime(220, now + 0.08);
-                gain.gain.setValueAtTime(0.15, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.1);
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(220, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } catch (e) {}
             }
 
             playKiBlast() {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(880, now);
-                osc.frequency.exponentialRampToValueAtTime(190, now + 0.22);
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, now);
+                    osc.frequency.exponentialRampToValueAtTime(190, now + 0.22);
 
-                gain.gain.setValueAtTime(0.22, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
 
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.24);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                } catch (e) {}
             }
 
             playTeleport() {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(300, now);
-                osc.frequency.exponentialRampToValueAtTime(1200, now + 0.09);
-                gain.gain.setValueAtTime(0.18, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.11);
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.09);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.11);
+                } catch (e) {}
             }
 
             playChargeTick() {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(140 + Math.random() * 90, now);
-                osc.frequency.linearRampToValueAtTime(280 + Math.random() * 120, now + 0.09);
-                gain.gain.setValueAtTime(0.07, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.11);
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140 + Math.random() * 90, now);
+                    osc.frequency.linearRampToValueAtTime(280 + Math.random() * 120, now + 0.09);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.11);
+                } catch (e) {}
             }
 
             playUltimate() {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                [110, 220, 440].forEach((freq, idx) => {
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = idx === 0 ? 'sawtooth' : 'sine';
-                    osc.frequency.setValueAtTime(freq, now);
-                    osc.frequency.exponentialRampToValueAtTime(freq * 2.2, now + 0.4);
-                    osc.frequency.exponentialRampToValueAtTime(65, now + 0.85);
-                    gain.gain.setValueAtTime(0.16, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.9);
-                });
+                try {
+                    const now = this.ctx.currentTime;
+                    [110, 220, 440].forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = idx === 0 ? 'sawtooth' : 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        osc.frequency.exponentialRampToValueAtTime(freq * 2.2, now + 0.4);
+                        osc.frequency.exponentialRampToValueAtTime(65, now + 0.85);
+                        gain.gain.setValueAtTime(0.16, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.9);
+                    });
+                } catch (e) {}
             }
 
             playExplosion() {
                 if (!this.enabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const now = this.ctx.currentTime;
-                const bufferSize = this.ctx.sampleRate * 0.45;
-                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.14));
-                }
-                const noise = this.ctx.createBufferSource();
-                noise.buffer = buffer;
+                try {
+                    const now = this.ctx.currentTime;
+                    const bufferSize = Math.floor(this.ctx.sampleRate * 0.45);
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.14));
+                    }
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = buffer;
 
-                const filter = this.ctx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(600, now);
-                filter.frequency.exponentialRampToValueAtTime(80, now + 0.45);
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(600, now);
+                    filter.frequency.exponentialRampToValueAtTime(80, now + 0.45);
 
-                const gain = this.ctx.createGain();
-                gain.gain.setValueAtTime(0.45, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    const gain = this.ctx.createGain();
+                    gain.gain.setValueAtTime(0.45, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
 
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.ctx.destination);
-                noise.start(now);
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    noise.start(now);
+                } catch (e) {}
             }
 
             startBGM() {
@@ -719,19 +776,21 @@
                 const bassNotes = [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83];
                 this.bgmInterval = setInterval(() => {
                     if (!this.enabled || !this.ctx || !game || game.state !== 'FIGHTING') return;
-                    const now = this.ctx.currentTime;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'triangle';
-                    const freq = bassNotes[this.step % bassNotes.length];
-                    osc.frequency.setValueAtTime(freq, now);
-                    gain.gain.setValueAtTime(0.055, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.17);
-                    this.step++;
+                    try {
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        const freq = bassNotes[this.step % bassNotes.length];
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.055, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.17);
+                        this.step++;
+                    } catch (e) {}
                 }, 185);
             }
 
@@ -781,7 +840,7 @@
                 }
                 ctx.fillStyle = this.color;
                 ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size * alpha, 0, Math.PI * 2);
+                ctx.arc(this.x, this.y, Math.max(0.5, this.size * alpha), 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
             }
@@ -857,17 +916,18 @@
 
             draw(ctx) {
                 if (!this.active) return;
-                const r = this.radius + Math.sin(this.pulse) * (this.isUltimate ? 5 : 2);
+                const r = Math.max(4, this.radius + Math.sin(this.pulse) * (this.isUltimate ? 5 : 2));
                 ctx.save();
                 ctx.shadowBlur = this.isUltimate ? 35 : 18;
                 ctx.shadowColor = this.color;
 
-                const grad = ctx.createLinearGradient(this.x - Math.sign(this.vx) * r * 2.5, this.y, this.x + Math.sign(this.vx) * r, this.y);
+                const dir = Math.sign(this.vx) || 1;
+                const grad = ctx.createLinearGradient(this.x - dir * r * 2.5, this.y, this.x + dir * r, this.y);
                 grad.addColorStop(0, 'transparent');
                 grad.addColorStop(1, this.color);
                 ctx.fillStyle = grad;
                 ctx.beginPath();
-                ctx.ellipse(this.x - Math.sign(this.vx) * r * 0.8, this.y, r * 1.8, r * 0.75, 0, 0, Math.PI * 2);
+                ctx.ellipse(this.x - dir * r * 0.8, this.y, r * 1.8, r * 0.75, 0, 0, Math.PI * 2);
                 ctx.fill();
 
                 ctx.fillStyle = this.color;
@@ -930,11 +990,11 @@
                 this.aiDecision = 'APPROACH';
             }
 
-            reset(xPos) {
+            reset(xPos, groundY) {
                 this.hp = this.maxHp;
                 this.ki = 35;
                 this.x = xPos;
-                this.y = 0;
+                this.y = groundY;
                 this.vx = 0;
                 this.vy = 0;
                 this.facing = this.isPlayer1 ? 1 : -1;
@@ -958,7 +1018,7 @@
                     if (this.hitDisplayTimer <= 0) this.hitCount = 0;
                 }
 
-                // Regeneración leve para Kid Buu y Rillaboom (Campo de Hierba) al cargar Ki
+                // Regeneración leve para Kid Buu y Rillaboom al cargar Ki
                 if ((this.id === 'kidbuu' || this.id === 'rillaboom') && this.hp > 0 && this.hp < this.maxHp && this.state === 'CHARGE') {
                     this.hp = Math.min(this.maxHp, this.hp + 11 * dt);
                 }
@@ -983,7 +1043,7 @@
                     this.facing = opponent.x >= this.x ? 1 : -1;
                 }
 
-                // Teletransporte / Aparición / Esquiva rápida
+                // Teletransporte / Esquiva rápida
                 if (canAct && input.dash && this.dashCooldown <= 0 && this.ki >= 10) {
                     this.ki -= 10;
                     this.dashCooldown = 1.1;
@@ -1111,7 +1171,7 @@
                     }
                 }
 
-                const margin = 52;
+                const margin = 46;
                 if (this.x < margin) {
                     this.x = margin;
                     this.vx = 0;
@@ -1135,7 +1195,7 @@
                 const enemyUlt = game.projectiles.find(p => p.active && p.isUltimate && p.owner !== this);
                 if (enemyUlt) {
                     enemyUlt.active = false;
-                    game.startBeamClash(this, opponent);
+                    game.startBeamClash();
                     return;
                 }
 
@@ -1321,6 +1381,12 @@
                 ctx.ellipse(0, 4, this.width * 0.55, 11, 0, 0, Math.PI * 2);
                 ctx.fill();
 
+                // Indicador sutil de jugador (útil si ambos eligen el mismo personaje)
+                ctx.font = "bold 11px 'Chakra Petch', sans-serif";
+                ctx.textAlign = 'center';
+                ctx.fillStyle = this.isPlayer1 ? '#38bdf8' : '#c084fc';
+                ctx.fillText(this.isPlayer1 ? 'J1' : (this.isCPU ? 'CPU' : 'J2'), 0, 18);
+
                 // Aura de Ki / Energía
                 if (this.state === 'CHARGE' || this.ki >= 100 || this.state === 'ULTIMATE') {
                     const pulse = Math.sin(this.animTime * 22) * 8;
@@ -1365,7 +1431,7 @@
                 ctx.restore();
             }
 
-            // 1. KID BUU (FORMA FINAL - Ágil, musculoso, pantalones blancos bombachos, antena larga)
+            // 1. KID BUU (FORMA FINAL)
             drawKidBuu(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 11) * 3 : 0;
 
@@ -1907,6 +1973,7 @@
                 this.difficulty = 'normal';
                 this.touchUIEnabled = true;
                 this.portraitDismissed = false;
+                this.bannerTimeout = null;
 
                 this.p1 = null;
                 this.p2 = null;
@@ -1929,6 +1996,17 @@
             resize() {
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
+                const groundY = this.getGroundY();
+
+                // Reajustar luchadores si el usuario gira el móvil o tablet en plena partida
+                [this.p1, this.p2].forEach(f => {
+                    if (!f) return;
+                    if (f.grounded || f.y > groundY) {
+                        f.y = groundY;
+                    }
+                    f.x = Math.max(46, Math.min(canvas.width - 46, f.x));
+                });
+
                 this.checkOrientation();
             }
 
@@ -1936,7 +2014,7 @@
                 const banner = document.getElementById('portraitBanner');
                 if (!banner) return;
                 const isPortrait = window.innerHeight > window.innerWidth;
-                if (isPortrait && !this.portraitDismissed) {
+                if (isPortrait && !this.portraitDismissed && this.state !== 'MENU') {
                     banner.classList.remove('hidden');
                 } else {
                     banner.classList.add('hidden');
@@ -1944,7 +2022,7 @@
             }
 
             getGroundY() {
-                return canvas.height - Math.max(70, canvas.height * 0.14);
+                return canvas.height - Math.max(82, canvas.height * 0.17);
             }
 
             spawnBurst(x, y, color, count = 12) {
@@ -1963,6 +2041,12 @@
             }
 
             startMatch() {
+                if (this.bannerTimeout) {
+                    clearTimeout(this.bannerTimeout);
+                    this.bannerTimeout = null;
+                }
+
+                resetAllInputs();
                 sound.init();
                 sound.startBGM();
 
@@ -1972,10 +2056,8 @@
                 this.p2 = new Fighter(this.p2Choice, false, isCPU, this.difficulty);
 
                 const groundY = this.getGroundY();
-                this.p1.reset(canvas.width * 0.24);
-                this.p1.y = groundY;
-                this.p2.reset(canvas.width * 0.76);
-                this.p2.y = groundY;
+                this.p1.reset(canvas.width * 0.24, groundY);
+                this.p2.reset(canvas.width * 0.76, groundY);
 
                 this.projectiles = [];
                 this.particles = [];
@@ -1983,29 +2065,34 @@
                 this.timer = 99;
                 this.timerAccum = 0;
                 this.clashActive = false;
+                document.getElementById('timerText').textContent = '99';
 
                 document.getElementById('p1NameHUD').textContent = this.p1.name;
-                document.getElementById('p1NameHUD').className = `font-anime text-lg sm:text-2xl tracking-wider ${this.p1.cfg.textClass} text-stroke-sm`;
-                document.getElementById('p1Avatar').innerHTML = `<span class="text-2xl sm:text-3xl">${this.p1.cfg.icon}</span>`;
-                document.getElementById('p1Avatar').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p1.cfg.borderClass} ${this.p1.cfg.badgeBg} flex items-center justify-center shadow-lg overflow-hidden shrink-0`;
+                document.getElementById('p1NameHUD').className = `font-anime text-base sm:text-2xl tracking-wider ${this.p1.cfg.textClass} text-stroke-sm truncate`;
+                document.getElementById('p1Avatar').innerHTML = `<span class="text-xl sm:text-3xl">${this.p1.cfg.icon}</span>`;
+                document.getElementById('p1Avatar').className = `w-9 h-9 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p1.cfg.borderClass} ${this.p1.cfg.badgeBg} flex items-center justify-center shadow-lg overflow-hidden shrink-0`;
 
                 document.getElementById('p2NameHUD').textContent = isCPU ? `${this.p2.name} (CPU)` : `${this.p2.name} (J2)`;
-                document.getElementById('p2NameHUD').className = `font-anime text-lg sm:text-2xl tracking-wider ${this.p2.cfg.textClass} text-stroke-sm`;
-                document.getElementById('p2Avatar').innerHTML = `<span class="text-2xl sm:text-3xl">${this.p2.cfg.icon}</span>`;
-                document.getElementById('p2Avatar').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p2.cfg.borderClass} ${this.p2.cfg.badgeBg} flex items-center justify-center shadow-lg overflow-hidden shrink-0`;
+                document.getElementById('p2NameHUD').className = `font-anime text-base sm:text-2xl tracking-wider ${this.p2.cfg.textClass} text-stroke-sm truncate`;
+                document.getElementById('p2Avatar').innerHTML = `<span class="text-xl sm:text-3xl">${this.p2.cfg.icon}</span>`;
+                document.getElementById('p2Avatar').className = `w-9 h-9 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p2.cfg.borderClass} ${this.p2.cfg.badgeBg} flex items-center justify-center shadow-lg overflow-hidden shrink-0`;
 
                 document.getElementById('mainMenu').classList.add('hidden');
                 document.getElementById('gameOverModal').classList.add('hidden');
                 document.getElementById('battleHUD').classList.remove('hidden');
                 document.getElementById('btnPauseMenu').classList.remove('hidden');
                 document.getElementById('btnToggleTouchUI').classList.remove('hidden');
-
-                this.syncTouchControlsVisibility();
+                document.body.classList.add('in-battle');
 
                 this.state = 'INTRO';
-                this.showBanner('¡PREPARADOS!', `${this.p1.name} VS ${this.p2.name}`, 1100, () => {
+                this.syncTouchControlsVisibility();
+                this.checkOrientation();
+                this.updateHUD();
+
+                this.showBanner('¡PREPARADOS!', `${this.p1.name} VS ${this.p2.name}`, 1050, () => {
+                    if (this.state !== 'INTRO') return;
                     this.state = 'FIGHTING';
-                    this.showBanner('¡A PELEAR!', '', 850);
+                    this.showBanner('¡A PELEAR!', '', 800);
                 });
             }
 
@@ -2032,9 +2119,16 @@
             }
 
             showBanner(title, sub = '', duration = 1200, callback = null) {
+                if (this.bannerTimeout) {
+                    clearTimeout(this.bannerTimeout);
+                    this.bannerTimeout = null;
+                }
+
                 const banner = document.getElementById('centerBanner');
                 const titleEl = document.getElementById('bannerTitle');
                 const subEl = document.getElementById('bannerSub');
+
+                if (!banner || !titleEl || !subEl) return;
 
                 titleEl.textContent = title;
                 if (sub) {
@@ -2046,14 +2140,15 @@
                 banner.classList.remove('hidden');
 
                 if (duration > 0) {
-                    setTimeout(() => {
+                    this.bannerTimeout = setTimeout(() => {
                         banner.classList.add('hidden');
+                        this.bannerTimeout = null;
                         if (callback) callback();
                     }, duration);
                 }
             }
 
-            startBeamClash(f1, f2) {
+            startBeamClash() {
                 this.clashActive = true;
                 this.clashBalance = 50;
                 this.clashTimer = 4.5;
@@ -2132,7 +2227,7 @@
                                 if (p.isUltimate && p2.isUltimate) {
                                     p.active = false;
                                     p2.active = false;
-                                    this.startBeamClash(this.p1, this.p2);
+                                    this.startBeamClash();
                                     break;
                                 } else if (p.isUltimate && !p2.isUltimate) {
                                     p2.active = false;
@@ -2185,10 +2280,10 @@
                 p2HpEl.className = `h-full rounded-full transition-all duration-100 ${p2Pct < 25 ? 'bg-red-500' : 'bg-gradient-to-l from-emerald-500 via-lime-400 to-yellow-300'}`;
 
                 document.getElementById('p1KiBar').style.width = `${this.p1.ki}%`;
-                document.getElementById('p1KiLabel').textContent = this.p1.ki >= 100 ? '🔥 ¡PODER AL MÁXIMO! (DEFINITIVO)' : `KI: ${Math.floor(this.p1.ki)}%`;
+                document.getElementById('p1KiLabel').textContent = this.p1.ki >= 100 ? '🔥 ¡DEFINITIVO LISTO!' : `KI: ${Math.floor(this.p1.ki)}%`;
 
                 document.getElementById('p2KiBar').style.width = `${this.p2.ki}%`;
-                document.getElementById('p2KiLabel').textContent = this.p2.ki >= 100 ? '🔥 ¡PODER AL MÁXIMO!' : `KI: ${Math.floor(this.p2.ki)}%`;
+                document.getElementById('p2KiLabel').textContent = this.p2.ki >= 100 ? '🔥 ¡DEFINITIVO LISTO!' : `KI: ${Math.floor(this.p2.ki)}%`;
 
                 const btnUlt1 = document.getElementById('btnUltTouchP1');
                 const btnUltSplit1 = document.getElementById('btnUltSplitP1');
@@ -2236,6 +2331,7 @@
                 sound.playExplosion();
 
                 this.showBanner(byTime ? '¡TIEMPO!' : '¡K.O.!', '', 1300, () => {
+                    if (this.state !== 'GAMEOVER') return;
                     const modal = document.getElementById('gameOverModal');
                     const title = document.getElementById('winnerTitle');
                     const quote = document.getElementById('winnerQuote');
@@ -2263,7 +2359,7 @@
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
                 for (let i = 0; i < 32; i++) {
                     const sx = (i * 197) % w;
-                    const sy = (i * 89) % (groundY * 0.65);
+                    const sy = (i * 89) % Math.max(1, groundY * 0.65);
                     ctx.fillRect(sx, sy, 2, 2);
                 }
 
@@ -2310,30 +2406,32 @@
             }
 
             drawBeamClash(ctx) {
-                if (!this.clashActive) return;
+                if (!this.clashActive || !this.p1 || !this.p2) return;
                 const y = this.getGroundY() - 68;
-                const clashX = canvas.width * (0.2 + (this.clashBalance / 100) * 0.6);
+                const startP1 = this.p1.x + this.p1.facing * 30;
+                const startP2 = this.p2.x + this.p2.facing * 30;
+                const clashX = startP1 + (startP2 - startP1) * (this.clashBalance / 100);
 
                 ctx.save();
                 ctx.strokeStyle = this.p1.kiColor;
                 ctx.lineWidth = 34;
                 ctx.beginPath();
-                ctx.moveTo(this.p1.x + 30, y);
+                ctx.moveTo(startP1, y);
                 ctx.lineTo(clashX, y);
                 ctx.stroke();
 
                 ctx.strokeStyle = this.p2.kiColor;
                 ctx.lineWidth = 34;
                 ctx.beginPath();
-                ctx.moveTo(this.p2.x - 30, y);
+                ctx.moveTo(startP2, y);
                 ctx.lineTo(clashX, y);
                 ctx.stroke();
 
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 14;
                 ctx.beginPath();
-                ctx.moveTo(this.p1.x + 30, y);
-                ctx.lineTo(this.p2.x - 30, y);
+                ctx.moveTo(startP1, y);
+                ctx.lineTo(startP2, y);
                 ctx.stroke();
 
                 const r = 45 + Math.sin(performance.now() * 0.04) * 12;
@@ -2356,7 +2454,7 @@
 
                 this.drawArena(ctx);
 
-                if (this.p1 && this.p2) {
+                if (this.p1 && this.p2 && this.state !== 'MENU') {
                     this.p1.draw(ctx);
                     this.p2.draw(ctx);
                 }
@@ -2442,12 +2540,35 @@
 
         function resetJoystick() {
             joystickTouchId = null;
-            stickEl.style.transform = 'translate(0px, 0px)';
+            if (stickEl) stickEl.style.transform = 'translate(0px, 0px)';
             touchState.p1.left = false;
             touchState.p1.right = false;
             touchState.p1.up = false;
             touchState.p1.block = false;
         }
+
+        function resetAllInputs() {
+            resetJoystick();
+            for (const code in keys) {
+                keys[code] = false;
+            }
+            for (const code in keysJustPressed) {
+                delete keysJustPressed[code];
+            }
+            ['p1', 'p2'].forEach(p => {
+                for (const act in touchState[p]) {
+                    touchState[p][act] = false;
+                }
+            });
+            ['p1Just', 'p2Just'].forEach(p => {
+                for (const act in touchState[p]) {
+                    touchState[p][act] = false;
+                }
+            });
+            document.querySelectorAll('.touch-btn.pressed').forEach(btn => btn.classList.remove('pressed'));
+        }
+
+        window.addEventListener('blur', resetAllInputs);
 
         joystickEl.addEventListener('touchstart', (e) => {
             e.preventDefault();
@@ -2470,6 +2591,7 @@
         }, { passive: false });
 
         const endJoystickTouch = (e) => {
+            e.preventDefault();
             for (let i = 0; i < e.changedTouches.length; i++) {
                 if (e.changedTouches[i].identifier === joystickTouchId) {
                     resetJoystick();
@@ -2562,7 +2684,8 @@
                 // Botón Jugador 1
                 const isSelectedP1 = game.p1Choice === char.id;
                 const btn1 = document.createElement('button');
-                btn1.className = `flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border-2 transition cursor-pointer ${
+                btn1.type = 'button';
+                btn1.className = `flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg border-2 transition cursor-pointer ${
                     isSelectedP1
                         ? `${char.borderClass} bg-slate-800 shadow-[0_0_12px_rgba(56,189,248,0.5)]`
                         : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-80 hover:opacity-100'
@@ -2580,7 +2703,8 @@
                 // Botón Jugador 2 / CPU
                 const isSelectedP2 = game.p2Choice === char.id;
                 const btn2 = document.createElement('button');
-                btn2.className = `flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border-2 transition cursor-pointer ${
+                btn2.type = 'button';
+                btn2.className = `flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg border-2 transition cursor-pointer ${
                     isSelectedP2
                         ? `${char.borderClass} bg-slate-800 shadow-[0_0_12px_rgba(168,85,247,0.5)]`
                         : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-80 hover:opacity-100'
@@ -2602,11 +2726,11 @@
 
             const b1 = document.getElementById('p1SelectedBadge');
             b1.textContent = c1.name;
-            b1.className = `text-[10px] font-anime tracking-wider ${c1.badgeBg} text-white px-2 py-0.2 rounded-full`;
+            b1.className = `text-[10px] font-anime tracking-wider ${c1.badgeBg} text-white px-2 py-0.5 rounded-full`;
 
             const b2 = document.getElementById('p2SelectedBadge');
             b2.textContent = c2.name;
-            b2.className = `text-[10px] font-anime tracking-wider ${c2.badgeBg} text-white px-2 py-0.2 rounded-full`;
+            b2.className = `text-[10px] font-anime tracking-wider ${c2.badgeBg} text-white px-2 py-0.5 rounded-full`;
 
             document.getElementById('matchupPreview').innerHTML = `
                 <span class="${c1.textClass} font-bold">${c1.name}</span>
@@ -2620,16 +2744,16 @@
         // Eventos UI del Menú
         document.getElementById('mode1P').addEventListener('click', () => {
             game.mode = '1P';
-            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
-            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.remove('opacity-40', 'pointer-events-none');
             document.getElementById('p2ColumnTitle').textContent = '4. Rival (CPU)';
         });
 
         document.getElementById('mode2P').addEventListener('click', () => {
             game.mode = '2P';
-            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
-            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.add('opacity-40', 'pointer-events-none');
             document.getElementById('p2ColumnTitle').textContent = '4. Jugador 2';
         });
@@ -2638,23 +2762,30 @@
             btn.addEventListener('click', () => {
                 game.difficulty = btn.getAttribute('data-diff');
                 document.querySelectorAll('.diff-btn').forEach(b => {
-                    b.className = 'diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition';
+                    b.className = 'diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-1.5 rounded-lg text-[11px] cursor-pointer transition';
                 });
-                btn.className = 'diff-btn bg-purple-600 text-white font-bold py-1 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition';
+                btn.className = 'diff-btn bg-purple-600 text-white font-bold py-1.5 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition';
             });
         });
 
         document.getElementById('btnStartFight').addEventListener('click', () => game.startMatch());
+        document.getElementById('btnStartFightTop').addEventListener('click', () => game.startMatch());
         document.getElementById('btnRematch').addEventListener('click', () => game.startMatch());
 
         function returnToMenu() {
+            if (game.bannerTimeout) {
+                clearTimeout(game.bannerTimeout);
+                game.bannerTimeout = null;
+            }
             game.state = 'MENU';
             game.clashActive = false;
-            resetJoystick();
+            resetAllInputs();
             sound.stopBGM();
+            document.body.classList.remove('in-battle');
             document.getElementById('battleHUD').classList.add('hidden');
             document.getElementById('gameOverModal').classList.add('hidden');
             document.getElementById('centerBanner').classList.add('hidden');
+            document.getElementById('portraitBanner').classList.add('hidden');
             document.getElementById('touchControls1P').classList.add('hidden');
             document.getElementById('touchControls2P').classList.add('hidden');
             document.getElementById('btnToggleTouchUI').classList.add('hidden');
@@ -2707,9 +2838,8 @@
             requestAnimationFrame(gameLoop);
         }
 
-        window.onload = function () {
-            requestAnimationFrame(gameLoop);
-        };
+        lastTime = performance.now();
+        requestAnimationFrame(gameLoop);
     </script>
 </body>
 </html>
