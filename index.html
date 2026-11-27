@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Duelo Multiverso - 8 Luchadores</title>
+    <title>Duelo Multiverso - 18 Luchadores</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
     <style>
@@ -199,18 +199,18 @@
         <p id="bannerSub" class="hidden font-bold text-xs sm:text-xl text-white bg-slate-950/85 border border-amber-400/60 px-4 py-1.5 rounded-full mt-2 text-center shadow-lg"></p>
     </div>
 
-    <!-- MENÚ PRINCIPAL ADAPTADO A MÓVIL Y TABLET -->
-    <div id="mainMenu" class="fixed inset-0 z-40 overflow-y-auto bg-slate-950/95 backdrop-blur-md p-2 sm:p-4">
+    <!-- MENÚ PRINCIPAL ADAPTADO A MÓVIL Y TABLET (18 LUCHADORES) -->
+    <div id="mainMenu" class="fixed inset-0 z-40 overflow-y-auto bg-slate-950/95 backdrop-blur-md p-2 sm:p-3">
         <div class="min-h-full flex items-center justify-center">
-            <div class="max-w-5xl w-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-2xl p-2.5 sm:p-4 shadow-[0_0_40px_rgba(168,85,247,0.45)] flex flex-col gap-2">
+            <div class="max-w-6xl w-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-2xl p-2 sm:p-3.5 shadow-[0_0_40px_rgba(168,85,247,0.45)] flex flex-col gap-2">
 
                 <!-- Cabecera + Botón de Inicio Rápido Arriba -->
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 pr-12 sm:pr-24">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5 pr-12 sm:pr-24">
                     <div>
-                        <h1 class="font-anime text-xl sm:text-3xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 leading-none">
-                            ⚔️ BATALLA DE LEYENDAS
+                        <h1 class="font-anime text-lg sm:text-3xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 leading-none">
+                            ⚔️ DUELO MULTIVERSO (18 LUCHADORES)
                         </h1>
-                        <div id="matchupPreview" class="text-[11px] sm:text-xs text-slate-300 mt-1">
+                        <div id="matchupPreview" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">
                             <span class="text-pink-400 font-bold">KID BUU</span> <span class="text-amber-400 font-anime mx-1">VS</span> <span class="text-purple-400 font-bold">BILLS</span>
                         </div>
                     </div>
@@ -220,14 +220,14 @@
                 </div>
 
                 <!-- Fila 1: Modo y Dificultad -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
                     <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
                         <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">1. Modo:</span>
                         <div class="grid grid-cols-2 gap-1 flex-1">
-                            <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition">
+                            <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition">
                                 👤 1J vs CPU
                             </button>
-                            <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition">
+                            <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition">
                                 👥 2 Jugadores
                             </button>
                         </div>
@@ -236,42 +236,42 @@
                     <div id="difficultyBox" class="bg-slate-900/80 border border-slate-700 rounded-xl p-1.5 flex items-center justify-between gap-2">
                         <span class="text-[10px] font-bold text-amber-400 uppercase whitespace-nowrap">2. Nivel:</span>
                         <div class="grid grid-cols-3 gap-1 flex-1">
-                            <button data-diff="easy" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
+                            <button data-diff="easy" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
                                 Fácil
                             </button>
-                            <button data-diff="normal" class="diff-btn bg-purple-600 text-white font-bold py-1.5 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition">
+                            <button data-diff="normal" class="diff-btn bg-purple-600 text-white font-bold py-1 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition">
                                 Normal
                             </button>
-                            <button data-diff="god" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
+                            <button data-diff="god" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition">
                                 Dios
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Fila 2: Selección de Luchador J1 y Rival J2/CPU -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- Fila 2: Selección de Luchador J1 y Rival J2/CPU (18 personajes en cuadrícula 6x3) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-1.5 sm:gap-2">
                     <!-- Columna Jugador 1 -->
-                    <div class="bg-slate-900/75 border border-cyan-500/40 rounded-xl p-2">
-                        <div class="flex justify-between items-center mb-1.5">
+                    <div class="bg-slate-900/75 border border-cyan-500/40 rounded-xl p-1.5 sm:p-2">
+                        <div class="flex justify-between items-center mb-1">
                             <span class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider">3. Jugador 1 (Tú)</span>
                             <span id="p1SelectedBadge" class="text-[10px] font-anime tracking-wider bg-pink-600 text-white px-2 py-0.5 rounded-full">KID BUU</span>
                         </div>
-                        <div id="p1RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
+                        <div id="p1RosterGrid" class="grid grid-cols-6 gap-1"></div>
                     </div>
 
                     <!-- Columna Jugador 2 / CPU -->
-                    <div class="bg-slate-900/75 border border-purple-500/40 rounded-xl p-2">
-                        <div class="flex justify-between items-center mb-1.5">
+                    <div class="bg-slate-900/75 border border-purple-500/40 rounded-xl p-1.5 sm:p-2">
+                        <div class="flex justify-between items-center mb-1">
                             <span id="p2ColumnTitle" class="text-[10px] font-bold text-purple-300 uppercase tracking-wider">4. Rival (CPU)</span>
                             <span id="p2SelectedBadge" class="text-[10px] font-anime tracking-wider bg-purple-600 text-white px-2 py-0.5 rounded-full">BILLS</span>
                         </div>
-                        <div id="p2RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
+                        <div id="p2RosterGrid" class="grid grid-cols-6 gap-1"></div>
                     </div>
                 </div>
 
                 <!-- Botón Iniciar inferior grande -->
-                <button id="btnStartFight" class="w-full py-2.5 sm:py-3 rounded-xl font-anime text-xl sm:text-3xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_20px_rgba(251,191,36,0.75)] transform active:scale-95 transition cursor-pointer">
+                <button id="btnStartFight" class="w-full py-2 sm:py-2.5 rounded-xl font-anime text-xl sm:text-3xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_20px_rgba(251,191,36,0.75)] transform active:scale-95 transition cursor-pointer">
                     🔥 ¡COMENZAR BATALLA! 🔥
                 </button>
             </div>
@@ -398,7 +398,7 @@
 
         /**
          * ============================================================================
-         * BASE DE DATOS DE LOS 8 LUCHADORES DEL MULTIVERSO
+         * BASE DE DATOS DE LOS 18 LUCHADORES DEL MULTIVERSO
          * ============================================================================
          */
         const CHARACTERS = {
@@ -569,6 +569,216 @@
                 ultCore: '#fef08a',
                 ultName: '¡BATERÍA ASALTO GIGAMAX!',
                 quote: '“¡RILLA-BOOM! ¡El ritmo de la jungla aplasta a cualquier rival!”'
+            },
+            capamerica: {
+                id: 'capamerica',
+                name: 'CAPITÁN AMÉRICA',
+                shortName: 'CAP. AMÉRICA',
+                icon: '🛡️',
+                badgeBg: 'bg-blue-700',
+                borderClass: 'border-blue-400',
+                textClass: 'text-blue-300',
+                maxHp: 1050,
+                speed: 425,
+                jumpForce: -810,
+                width: 62,
+                height: 122,
+                meleeDamage: 46,
+                kiColor: '#3b82f6',
+                auraColor: '#ef4444',
+                ultColor: '#2563eb',
+                ultCore: '#ffffff',
+                ultName: '¡ESCUDO ESTRELLA FINAL!',
+                quote: '“Podría hacer esto todo el día. ¡Vengadores, reuníos!”'
+            },
+            blackpanther: {
+                id: 'blackpanther',
+                name: 'BLACK PANTHER',
+                shortName: 'PANTHER',
+                icon: '🐆',
+                badgeBg: 'bg-violet-900',
+                borderClass: 'border-violet-400',
+                textClass: 'text-violet-300',
+                maxHp: 1030,
+                speed: 460,
+                jumpForce: -850,
+                width: 60,
+                height: 120,
+                meleeDamage: 47,
+                kiColor: '#a855f7',
+                auraColor: '#7c3aed',
+                ultColor: '#9333ea',
+                ultCore: '#f3e8ff',
+                ultName: '¡EXPLOSIÓN DE VIBRANIUM!',
+                quote: '“¡Wakanda por siempre! El vibranium absorbe y devuelve cada golpe.”'
+            },
+            ironman: {
+                id: 'ironman',
+                name: 'IRON MAN',
+                shortName: 'IRON MAN',
+                icon: '🤖',
+                badgeBg: 'bg-red-700',
+                borderClass: 'border-amber-400',
+                textClass: 'text-amber-300',
+                maxHp: 1040,
+                speed: 440,
+                jumpForce: -835,
+                width: 62,
+                height: 122,
+                meleeDamage: 45,
+                kiColor: '#38bdf8',
+                auraColor: '#f59e0b',
+                ultColor: '#0284c7',
+                ultCore: '#ffffff',
+                ultName: '¡UNIRRAYO MARK LXXXV!',
+                quote: '“Y yo... soy Iron Man.”'
+            },
+            thor: {
+                id: 'thor',
+                name: 'THOR',
+                shortName: 'THOR',
+                icon: '🔨',
+                badgeBg: 'bg-sky-800',
+                borderClass: 'border-cyan-300',
+                textClass: 'text-cyan-200',
+                maxHp: 1120,
+                speed: 410,
+                jumpForce: -815,
+                width: 66,
+                height: 126,
+                meleeDamage: 50,
+                kiColor: '#38bdf8',
+                auraColor: '#0ea5e9',
+                ultColor: '#7dd3fc',
+                ultCore: '#ffffff',
+                ultName: '¡TRUENO DEL BIFROST!',
+                quote: '“¡Por Odín y por Asgard! ¡Nadie iguala el poder del Dios del Trueno!”'
+            },
+            thanos: {
+                id: 'thanos',
+                name: 'THANOS',
+                shortName: 'THANOS',
+                icon: '🧤',
+                badgeBg: 'bg-purple-800',
+                borderClass: 'border-amber-400',
+                textClass: 'text-amber-300',
+                maxHp: 1180,
+                speed: 375,
+                jumpForce: -775,
+                width: 78,
+                height: 132,
+                meleeDamage: 53,
+                kiColor: '#c084fc',
+                auraColor: '#f59e0b',
+                ultColor: '#9333ea',
+                ultCore: '#fef08a',
+                ultName: '¡CHASQUIDO DEL INFINITO!',
+                quote: '“Yo soy inevitable... perfectamente equilibrado, como todo debe estar.”'
+            },
+            darthmaul: {
+                id: 'darthmaul',
+                name: 'DARTH MAUL',
+                shortName: 'DARTH MAUL',
+                icon: '👹',
+                badgeBg: 'bg-red-900',
+                borderClass: 'border-red-500',
+                textClass: 'text-red-400',
+                maxHp: 1010,
+                speed: 455,
+                jumpForce: -850,
+                width: 62,
+                height: 122,
+                meleeDamage: 48,
+                kiColor: '#ef4444',
+                auraColor: '#b91c1c',
+                ultColor: '#dc2626',
+                ultCore: '#fecaca',
+                ultName: '¡TORBELLINO SITH DOBLE!',
+                quote: '“Al fin nos revelaremos ante los Jedi. ¡Al fin tendremos venganza!”'
+            },
+            darthvader: {
+                id: 'darthvader',
+                name: 'DARTH VADER',
+                shortName: 'DARTH VADER',
+                icon: '🖤',
+                badgeBg: 'bg-zinc-900',
+                borderClass: 'border-red-500',
+                textClass: 'text-red-400',
+                maxHp: 1140,
+                speed: 375,
+                jumpForce: -770,
+                width: 68,
+                height: 132,
+                meleeDamage: 52,
+                kiColor: '#ef4444',
+                auraColor: '#991b1b',
+                ultColor: '#dc2626',
+                ultCore: '#ffffff',
+                ultName: '¡IRA DEL LADO OSCURO!',
+                quote: '“No conoces el poder del Lado Oscuro de la Fuerza.”'
+            },
+            anakin: {
+                id: 'anakin',
+                name: 'ANAKIN',
+                shortName: 'ANAKIN',
+                icon: '⚔️',
+                badgeBg: 'bg-blue-800',
+                borderClass: 'border-sky-400',
+                textClass: 'text-sky-300',
+                maxHp: 1040,
+                speed: 440,
+                jumpForce: -835,
+                width: 62,
+                height: 124,
+                meleeDamage: 49,
+                kiColor: '#38bdf8',
+                auraColor: '#0284c7',
+                ultColor: '#0ea5e9',
+                ultCore: '#ffffff',
+                ultName: '¡ASALTO DEL ELEGIDO!',
+                quote: '“¡Subestimas mi poder! La Fuerza es intensa en mí.”'
+            },
+            obiwan: {
+                id: 'obiwan',
+                name: 'OBI-WAN KENOBI',
+                shortName: 'OBI-WAN',
+                icon: '🧙‍♂️',
+                badgeBg: 'bg-cyan-800',
+                borderClass: 'border-cyan-300',
+                textClass: 'text-cyan-200',
+                maxHp: 1030,
+                speed: 425,
+                jumpForce: -820,
+                width: 62,
+                height: 124,
+                meleeDamage: 46,
+                kiColor: '#38bdf8',
+                auraColor: '#06b6d4',
+                ultColor: '#0284c7',
+                ultCore: '#e0f2fe',
+                ultName: '¡TERRENO ALTO JEDI!',
+                quote: '“¡Hola a todos! Tengo la ventaja del terreno alto.”'
+            },
+            ahsoka: {
+                id: 'ahsoka',
+                name: 'AHSOKA TANO',
+                shortName: 'AHSOKA',
+                icon: '🌟',
+                badgeBg: 'bg-amber-700',
+                borderClass: 'border-cyan-300',
+                textClass: 'text-cyan-200',
+                maxHp: 1000,
+                speed: 465,
+                jumpForce: -855,
+                width: 60,
+                height: 118,
+                meleeDamage: 46,
+                kiColor: '#e0f2fe',
+                auraColor: '#38bdf8',
+                ultColor: '#bae6fd',
+                ultCore: '#ffffff',
+                ultName: '¡DOBLE SABLE BLANCO!',
+                quote: '“No soy una Jedi... pero lucharé hasta el final.”'
             }
         };
 
@@ -596,9 +806,7 @@
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
-                } catch (e) {
-                    // Ignorar si el navegador restringe Web Audio
-                }
+                } catch (e) {}
             }
 
             toggle() {
@@ -945,7 +1153,7 @@
 
         /**
          * ============================================================================
-         * CLASE LUCHADOR (SOPORTA LOS 8 PERSONAJES)
+         * CLASE LUCHADOR (SOPORTA LOS 18 PERSONAJES Y DIFICULTAD EQUILIBRADA)
          * ============================================================================
          */
         class Fighter {
@@ -958,12 +1166,16 @@
                 this.difficulty = difficulty;
 
                 this.name = cfg.name;
-                this.maxHp = cfg.maxHp;
+                // Ajuste justo de vida y daño cuando el personaje es controlado por la CPU
+                const cpuHpMult = isCPU ? (difficulty === 'easy' ? 0.68 : (difficulty === 'normal' ? 0.82 : 0.96)) : 1.0;
+                const cpuDmgMult = isCPU ? (difficulty === 'easy' ? 0.52 : (difficulty === 'normal' ? 0.72 : 0.92)) : 1.0;
+
+                this.maxHp = Math.round(cfg.maxHp * cpuHpMult);
                 this.speed = cfg.speed;
                 this.jumpForce = cfg.jumpForce;
                 this.width = cfg.width;
                 this.height = cfg.height;
-                this.meleeDamage = cfg.meleeDamage;
+                this.meleeDamage = Math.round(cfg.meleeDamage * cpuDmgMult);
                 this.kiColor = cfg.kiColor;
                 this.auraColor = cfg.auraColor;
 
@@ -988,6 +1200,7 @@
                 this.animTime = 0;
                 this.aiTimer = 0;
                 this.aiDecision = 'APPROACH';
+                this.aiRestTimer = 0;
             }
 
             reset(xPos, groundY) {
@@ -1004,6 +1217,7 @@
                 this.comboStep = 0;
                 this.hitCount = 0;
                 this.afterimages = [];
+                this.aiRestTimer = 0;
             }
 
             update(dt, opponent, groundY, arenaWidth) {
@@ -1020,7 +1234,7 @@
 
                 // Regeneración leve para Kid Buu y Rillaboom al cargar Ki
                 if ((this.id === 'kidbuu' || this.id === 'rillaboom') && this.hp > 0 && this.hp < this.maxHp && this.state === 'CHARGE') {
-                    this.hp = Math.min(this.maxHp, this.hp + 11 * dt);
+                    this.hp = Math.min(this.maxHp, this.hp + 10 * dt);
                 }
 
                 this.afterimages.forEach(img => img.alpha -= dt * 3.5);
@@ -1065,7 +1279,8 @@
                     } else if (input.charge && this.grounded) {
                         this.state = 'CHARGE';
                         this.vx *= 0.7;
-                        this.ki = Math.min(100, this.ki + 34 * dt);
+                        const chargeRate = this.isCPU ? (this.difficulty === 'easy' ? 20 : (this.difficulty === 'normal' ? 26 : 31)) : 35;
+                        this.ki = Math.min(100, this.ki + chargeRate * dt);
                         if (Math.random() < 0.25) sound.playChargeTick();
                         if (Math.random() < 0.75) {
                             game.particles.push(new Particle(
@@ -1083,11 +1298,13 @@
                             this.state = 'IDLE';
                         }
 
+                        const moveMult = this.isCPU ? (this.difficulty === 'easy' ? 0.75 : (this.difficulty === 'normal' ? 0.88 : 0.98)) : 1.0;
+
                         if (input.left) {
-                            this.vx = -this.speed;
+                            this.vx = -this.speed * moveMult;
                             if (this.grounded) this.state = 'RUN';
                         } else if (input.right) {
-                            this.vx = this.speed;
+                            this.vx = this.speed * moveMult;
                             if (this.grounded) this.state = 'RUN';
                         } else {
                             this.vx *= 0.78;
@@ -1120,6 +1337,7 @@
                         this.vx = -this.facing * 60;
                         sound.playKiBlast();
                         const projSpeed = 720 * this.facing;
+                        const blastDmg = this.isCPU ? (this.difficulty === 'easy' ? 42 : (this.difficulty === 'normal' ? 54 : 62)) : 66;
                         game.projectiles.push(new Projectile(
                             this,
                             this.x + this.facing * 50,
@@ -1127,7 +1345,7 @@
                             projSpeed,
                             0,
                             18,
-                            65,
+                            blastDmg,
                             this.kiColor,
                             '#ffffff',
                             false
@@ -1141,7 +1359,8 @@
 
                 // Evaluar impacto cuerpo a cuerpo
                 if (this.state === 'ATTACK' && !this.attackHasHit && this.stateTimer < 0.18) {
-                    const reach = (this.id === 'rillaboom' || this.id === 'snake') ? 112 : 98;
+                    const hasLongWeapon = ['rillaboom', 'snake', 'darthmaul', 'darthvader', 'anakin', 'obiwan', 'ahsoka', 'thor'].includes(this.id);
+                    const reach = hasLongWeapon ? 122 : 106;
                     const hitX = this.x + this.facing * (reach * 0.65);
                     const dx = Math.abs(hitX - opponent.x);
                     const dy = Math.abs((this.y - this.height * 0.5) - (opponent.y - opponent.height * 0.5));
@@ -1199,6 +1418,7 @@
                     return;
                 }
 
+                const ultDmg = this.isCPU ? (this.difficulty === 'easy' ? 155 : (this.difficulty === 'normal' ? 200 : 235)) : 250;
                 const speed = 700 * this.facing;
                 game.projectiles.push(new Projectile(
                     this,
@@ -1207,7 +1427,7 @@
                     speed,
                     0,
                     50,
-                    245,
+                    ultDmg,
                     this.cfg.ultColor,
                     this.cfg.ultCore,
                     true
@@ -1219,7 +1439,7 @@
 
                 const isFacingAttacker = (attacker.x - this.x) * this.facing >= -20;
                 if (this.state === 'BLOCK' && isFacingAttacker) {
-                    const reduced = Math.round(amount * 0.22);
+                    const reduced = Math.round(amount * 0.24);
                     this.hp = Math.max(0, this.hp - reduced);
                     this.vx = knockbackX * 0.35;
                     this.ki = Math.min(100, this.ki + 5);
@@ -1232,7 +1452,7 @@
                 const finalDmg = Math.round(amount);
                 this.hp = Math.max(0, this.hp - finalDmg);
                 this.state = 'HURT';
-                this.stateTimer = isHeavy ? 0.36 : 0.2;
+                this.stateTimer = isHeavy ? 0.36 : 0.22;
                 this.vx = knockbackX;
                 this.vy = knockbackY;
                 if (knockbackY < 0) this.grounded = false;
@@ -1285,58 +1505,86 @@
                 }
             }
 
+            /**
+             * INTELIGENCIA ARTIFICIAL REEQUILIBRADA Y DIVERTIDA DE VENCER
+             */
             computeAI(dt, opponent) {
                 const out = { left: false, right: false, up: false, block: false, attack: false, blast: false, ultimate: false, charge: false, dash: false };
                 if (!opponent || game.state !== 'FIGHTING') return out;
 
-                const reactionSpeed = this.difficulty === 'easy' ? 0.42 : (this.difficulty === 'normal' ? 0.22 : 0.11);
+                // Pausas naturales entre acciones para dejar ventanas claras de contraataque
+                if (this.aiRestTimer > 0) {
+                    this.aiRestTimer -= dt;
+                    return out;
+                }
+
+                const reactionSpeed = this.difficulty === 'easy' ? 0.65 : (this.difficulty === 'normal' ? 0.40 : 0.22);
                 this.aiTimer -= dt;
 
                 const dist = Math.abs(opponent.x - this.x);
-                const incomingProj = game.projectiles.find(p => p.active && p.owner !== this && Math.abs(p.x - this.x) < 230);
+                const incomingProj = game.projectiles.find(p => p.active && p.owner !== this && Math.abs(p.x - this.x) < 210);
 
+                // Reacción a proyectiles entrantes (menos bloqueos automáticos para que tus poderes entren)
                 if (incomingProj && this.difficulty !== 'easy') {
-                    if (incomingProj.isUltimate && this.ki >= 100) {
-                        out.ultimate = true;
+                    const reactChance = this.difficulty === 'normal' ? 0.25 : 0.52;
+                    if (Math.random() < reactChance) {
+                        if (incomingProj.isUltimate && this.ki >= 100 && this.difficulty === 'god') {
+                            out.ultimate = true;
+                            return out;
+                        }
+                        if (this.grounded && Math.random() < 0.5) {
+                            out.up = true;
+                        } else {
+                            out.block = true;
+                        }
                         return out;
-                    }
-                    if (Math.random() < (this.difficulty === 'god' ? 0.85 : 0.5)) {
-                        out.block = true;
-                        return out;
-                    } else if (this.grounded) {
-                        out.up = true;
                     }
                 }
 
                 if (this.aiTimer <= 0) {
-                    this.aiTimer = reactionSpeed + Math.random() * 0.12;
+                    this.aiTimer = reactionSpeed + Math.random() * 0.2;
                     const rand = Math.random();
 
-                    if (this.ki >= 100 && dist < 520 && rand < 0.75) {
+                    // Ventana de respiro ocasional para que la CPU no sea implacable
+                    const pauseChance = this.difficulty === 'easy' ? 0.45 : (this.difficulty === 'normal' ? 0.30 : 0.14);
+                    if (rand < pauseChance) {
+                        this.aiDecision = 'WAIT';
+                        this.aiRestTimer = this.difficulty === 'easy' ? 0.75 : (this.difficulty === 'normal' ? 0.50 : 0.25);
+                        return out;
+                    }
+
+                    if (this.ki >= 100 && dist < 500 && rand < (this.difficulty === 'easy' ? 0.35 : 0.65)) {
                         this.aiDecision = 'ULTIMATE';
                     } else if (dist < 105) {
-                        if (opponent.state === 'ATTACK' && rand < (this.difficulty === 'god' ? 0.65 : 0.3)) {
+                        if (opponent.state === 'ATTACK' && rand < (this.difficulty === 'god' ? 0.35 : (this.difficulty === 'normal' ? 0.12 : 0.04))) {
                             this.aiDecision = 'BLOCK';
                         } else {
                             this.aiDecision = 'MELEE';
                         }
-                    } else if (dist > 340 && this.ki < 45 && rand < 0.45) {
+                    } else if (dist > 320 && this.ki < 50 && rand < 0.38) {
                         this.aiDecision = 'CHARGE';
-                    } else if (dist > 220 && this.ki >= 25 && rand < 0.35) {
+                    } else if (dist > 220 && this.ki >= 30 && rand < 0.28) {
                         this.aiDecision = 'BLAST';
                     } else {
                         this.aiDecision = 'APPROACH';
                     }
                 }
 
-                if (this.aiDecision === 'ULTIMATE') {
+                if (this.aiDecision === 'WAIT') {
+                    return out;
+                } else if (this.aiDecision === 'ULTIMATE') {
                     out.ultimate = true;
-                    this.aiDecision = 'APPROACH';
+                    this.aiDecision = 'WAIT';
+                    this.aiRestTimer = 0.65;
                 } else if (this.aiDecision === 'MELEE') {
-                    if (dist > 85) {
+                    if (dist > 88) {
                         if (opponent.x > this.x) out.right = true; else out.left = true;
                     }
-                    out.attack = Math.random() < (this.difficulty === 'easy' ? 0.35 : 0.75);
+                    const punchChance = this.difficulty === 'easy' ? 0.14 : (this.difficulty === 'normal' ? 0.28 : 0.55);
+                    if (Math.random() < punchChance) {
+                        out.attack = true;
+                        this.aiRestTimer = this.difficulty === 'easy' ? 0.45 : (this.difficulty === 'normal' ? 0.28 : 0.12);
+                    }
                 } else if (this.aiDecision === 'BLOCK') {
                     out.block = true;
                 } else if (this.aiDecision === 'CHARGE') {
@@ -1344,14 +1592,19 @@
                 } else if (this.aiDecision === 'BLAST') {
                     out.blast = true;
                     this.aiDecision = 'APPROACH';
+                    this.aiRestTimer = this.difficulty === 'easy' ? 0.55 : (this.difficulty === 'normal' ? 0.35 : 0.15);
                 } else {
-                    if (dist > 82) {
+                    if (dist > 85) {
                         if (opponent.x > this.x) out.right = true; else out.left = true;
-                        if (dist > 380 && this.ki > 40 && this.difficulty !== 'easy' && Math.random() < 0.04) {
+                        if (dist > 400 && this.ki > 45 && this.difficulty === 'god' && Math.random() < 0.02) {
                             out.dash = true;
                         }
                     } else {
-                        out.attack = true;
+                        const punchChance = this.difficulty === 'easy' ? 0.16 : (this.difficulty === 'normal' ? 0.30 : 0.58);
+                        if (Math.random() < punchChance) {
+                            out.attack = true;
+                            this.aiRestTimer = this.difficulty === 'easy' ? 0.40 : (this.difficulty === 'normal' ? 0.25 : 0.10);
+                        }
                     }
                 }
 
@@ -1359,7 +1612,7 @@
             }
 
             /**
-             * RENDERIZADO PERSONALIZADO DE CADA UNO DE LOS 8 LUCHADORES
+             * RENDERIZADO PERSONALIZADO DE CADA UNO DE LOS 18 LUCHADORES
              */
             draw(ctx) {
                 this.afterimages.forEach(img => {
@@ -1381,7 +1634,7 @@
                 ctx.ellipse(0, 4, this.width * 0.55, 11, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Indicador sutil de jugador (útil si ambos eligen el mismo personaje)
+                // Indicador sutil de jugador
                 ctx.font = "bold 11px 'Chakra Petch', sans-serif";
                 ctx.textAlign = 'center';
                 ctx.fillStyle = this.isPlayer1 ? '#38bdf8' : '#c084fc';
@@ -1415,6 +1668,16 @@
                     case 'harry': this.drawHarry(ctx); break;
                     case 'snake': this.drawSnake(ctx); break;
                     case 'rillaboom': this.drawRillaboom(ctx); break;
+                    case 'capamerica': this.drawCapAmerica(ctx); break;
+                    case 'blackpanther': this.drawBlackPanther(ctx); break;
+                    case 'ironman': this.drawIronMan(ctx); break;
+                    case 'thor': this.drawThor(ctx); break;
+                    case 'thanos': this.drawThanos(ctx); break;
+                    case 'darthmaul': this.drawDarthMaul(ctx); break;
+                    case 'darthvader': this.drawDarthVader(ctx); break;
+                    case 'anakin': this.drawAnakin(ctx); break;
+                    case 'obiwan': this.drawObiWan(ctx); break;
+                    case 'ahsoka': this.drawAhsoka(ctx); break;
                 }
 
                 // Escudo de energía al bloquear
@@ -1431,10 +1694,38 @@
                 ctx.restore();
             }
 
+            // Helper para dibujar sables de luz brillantes
+            drawLightsaber(ctx, x1, y1, x2, y2, bladeColor) {
+                ctx.save();
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x1 + (x2 - x1) * 0.22, y1 + (y2 - y1) * 0.22);
+                ctx.stroke();
+
+                ctx.shadowBlur = 16;
+                ctx.shadowColor = bladeColor;
+                ctx.strokeStyle = bladeColor;
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(x1 + (x2 - x1) * 0.22, y1 + (y2 - y1) * 0.22);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                ctx.moveTo(x1 + (x2 - x1) * 0.22, y1 + (y2 - y1) * 0.22);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
             // 1. KID BUU (FORMA FINAL)
             drawKidBuu(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 11) * 3 : 0;
-
                 ctx.fillStyle = '#451a03';
                 ctx.beginPath();
                 ctx.roundRect(-18, -16, 15, 16, 5);
@@ -1465,13 +1756,6 @@
                 ctx.lineTo(-15, -48 + bob);
                 ctx.closePath();
                 ctx.fill();
-
-                ctx.strokeStyle = '#db2777';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(0, -76 + bob);
-                ctx.lineTo(0, -64 + bob);
-                ctx.stroke();
 
                 ctx.fillStyle = '#f472b6';
                 ctx.beginPath();
@@ -1507,17 +1791,11 @@
                 ctx.moveTo(14, -74 + bob);
                 ctx.lineTo(28 + punchExt, -64 + bob);
                 ctx.stroke();
-
-                ctx.fillStyle = '#0f172a';
-                ctx.beginPath();
-                ctx.arc(25 + punchExt, -64 + bob, 6.5, 0, Math.PI * 2);
-                ctx.fill();
             }
 
             // 2. BILLS (BEERUS)
             drawBeerus(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 10) * 2.5 : 0;
-
                 ctx.strokeStyle = '#9333ea';
                 ctx.lineWidth = 7;
                 ctx.lineCap = 'round';
@@ -1529,10 +1807,6 @@
                 ctx.fillStyle = '#1e1b4b';
                 ctx.fillRect(-16, -46, 11, 46);
                 ctx.fillRect(6, -46, 11, 46);
-                ctx.fillStyle = '#fbbf24';
-                ctx.fillRect(-17, -18, 13, 4);
-                ctx.fillRect(5, -18, 13, 4);
-
                 ctx.fillStyle = '#1d4ed8';
                 ctx.beginPath();
                 ctx.roundRect(-20, -62 + bob, 40, 24, 6);
@@ -1540,14 +1814,6 @@
 
                 ctx.fillStyle = '#f97316';
                 ctx.fillRect(-21, -64 + bob, 42, 7);
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.moveTo(4, -66 + bob);
-                ctx.lineTo(10, -60 + bob);
-                ctx.lineTo(4, -54 + bob);
-                ctx.lineTo(-2, -60 + bob);
-                ctx.closePath();
-                ctx.fill();
 
                 ctx.fillStyle = '#9333ea';
                 ctx.beginPath();
@@ -1596,17 +1862,11 @@
                 ctx.moveTo(12, -88 + bob);
                 ctx.lineTo(28 + punchExt, -78 + bob);
                 ctx.stroke();
-
-                ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.arc(26 + punchExt, -78 + bob, 6, 0, Math.PI * 2);
-                ctx.fill();
             }
 
             // 3. LUCARIO
             drawLucario(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 9) * 3 : 0;
-
                 ctx.fillStyle = '#0284c7';
                 ctx.beginPath();
                 ctx.moveTo(-12, -45 + bob);
@@ -1629,14 +1889,6 @@
                 ctx.lineTo(16, -86 + bob);
                 ctx.lineTo(13, -48 + bob);
                 ctx.lineTo(-13, -48 + bob);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = '#e2e8f0';
-                ctx.beginPath();
-                ctx.moveTo(14, -74 + bob);
-                ctx.lineTo(24, -70 + bob);
-                ctx.lineTo(14, -66 + bob);
                 ctx.closePath();
                 ctx.fill();
 
@@ -1672,17 +1924,11 @@
                 ctx.moveTo(12, -80 + bob);
                 ctx.lineTo(26 + punchExt, -70 + bob);
                 ctx.stroke();
-
-                ctx.fillStyle = '#0f172a';
-                ctx.beginPath();
-                ctx.arc(28 + punchExt, -70 + bob, 6, 0, Math.PI * 2);
-                ctx.fill();
             }
 
             // 4. LORD VOLDEMORT
             drawVoldemort(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 6) * 2 : 0;
-
                 ctx.fillStyle = '#090d16';
                 ctx.beginPath();
                 ctx.moveTo(-18, -94 + bob);
@@ -1705,13 +1951,6 @@
                 ctx.beginPath();
                 ctx.ellipse(8, -110 + bob, 3.5, 2, 0, 0, Math.PI * 2);
                 ctx.fill();
-
-                ctx.strokeStyle = '#475569';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(12, -105 + bob);
-                ctx.lineTo(14, -103 + bob);
-                ctx.stroke();
 
                 const punchExt = this.state === 'ATTACK' ? 30 : (this.state === 'BLAST' ? 24 : 0);
                 ctx.strokeStyle = '#e2e8f0';
@@ -1737,7 +1976,6 @@
             // 5. CREEPER
             drawCreeper(ctx) {
                 const walk = this.state === 'RUN' ? Math.sin(this.animTime * 16) * 6 : 0;
-
                 ctx.fillStyle = '#15803d';
                 ctx.fillRect(-22 - walk, -26, 16, 26);
                 ctx.fillRect(6 + walk, -26, 16, 26);
@@ -1750,12 +1988,6 @@
                 ctx.strokeStyle = '#14532d';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(-18, -76, 36, 52);
-
-                ctx.fillStyle = '#4ade80';
-                ctx.fillRect(-12, -68, 10, 10);
-                ctx.fillRect(4, -52, 10, 12);
-                ctx.fillStyle = '#16a34a';
-                ctx.fillRect(-10, -44, 12, 10);
 
                 const shakeX = (this.state === 'CHARGE' || this.state === 'ULTIMATE') ? (Math.random() - 0.5) * 6 : 0;
                 ctx.fillStyle = (this.state === 'ULTIMATE' && Math.floor(this.animTime * 20) % 2 === 0) ? '#ffffff' : '#22c55e';
@@ -1774,7 +2006,6 @@
             // 6. HARRY POTTER
             drawHarry(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 8) * 2.5 : 0;
-
                 ctx.fillStyle = '#334155';
                 ctx.fillRect(-12, -44, 9, 44);
                 ctx.fillRect(4, -44, 9, 44);
@@ -1793,8 +2024,6 @@
                 ctx.fillStyle = '#facc15';
                 ctx.fillRect(-10, -88 + bob, 5, 8);
                 ctx.fillRect(4, -88 + bob, 5, 8);
-                ctx.fillStyle = '#dc2626';
-                ctx.fillRect(-22, -84 + bob, 8, 22);
 
                 ctx.fillStyle = '#fed7aa';
                 ctx.beginPath();
@@ -1810,14 +2039,6 @@
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.arc(9, -102 + bob, 4.5, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.strokeStyle = '#ef4444';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(8, -112 + bob);
-                ctx.lineTo(6, -109 + bob);
-                ctx.lineTo(9, -107 + bob);
                 ctx.stroke();
 
                 const punchExt = this.state === 'ATTACK' ? 30 : (this.state === 'BLAST' ? 24 : 0);
@@ -1856,13 +2077,6 @@
                 ctx.quadraticCurveTo(18, -56 - slither * 0.5, 10 + strikeExt, -82);
                 ctx.stroke();
 
-                ctx.strokeStyle = '#fde047';
-                ctx.lineWidth = 7;
-                ctx.beginPath();
-                ctx.moveTo(-14, -46);
-                ctx.quadraticCurveTo(14, -56 - slither * 0.5, 10 + strikeExt, -80);
-                ctx.stroke();
-
                 ctx.fillStyle = '#10b981';
                 ctx.beginPath();
                 ctx.ellipse(4 + strikeExt, -82, 16, 20, 0.2, 0, Math.PI * 2);
@@ -1878,13 +2092,6 @@
                 ctx.arc(18 + strikeExt, -91, 3.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.moveTo(26 + strikeExt, -84);
-                ctx.lineTo(28 + strikeExt, -76);
-                ctx.lineTo(31 + strikeExt, -84);
-                ctx.fill();
-
                 ctx.strokeStyle = '#ef4444';
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
@@ -1896,7 +2103,6 @@
             // 8. RILLABOOM
             drawRillaboom(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 8) * 3 : 0;
-
                 ctx.fillStyle = '#78350f';
                 ctx.beginPath();
                 ctx.roundRect(14, -46, 30, 46, 6);
@@ -1932,16 +2138,6 @@
                 ctx.arc(4, -96 + bob, 17, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.fillStyle = '#a16207';
-                ctx.beginPath();
-                ctx.ellipse(12, -92 + bob, 10, 8, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#ef4444';
-                ctx.beginPath();
-                ctx.arc(10, -100 + bob, 3, 0, Math.PI * 2);
-                ctx.fill();
-
                 const punchExt = this.state === 'ATTACK' ? 36 : (this.state === 'BLAST' ? 24 : 0);
                 ctx.strokeStyle = '#4a3222';
                 ctx.lineWidth = 14;
@@ -1956,6 +2152,453 @@
                 ctx.moveTo(24 + punchExt, -62 + bob);
                 ctx.lineTo(44 + punchExt, -78 + bob);
                 ctx.stroke();
+            }
+
+            // 9. CAPITÁN AMÉRICA
+            drawCapAmerica(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 9) * 2.5 : 0;
+                ctx.fillStyle = '#1d4ed8';
+                ctx.fillRect(-15, -48, 11, 32);
+                ctx.fillRect(5, -48, 11, 32);
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(-16, -16, 13, 16);
+                ctx.fillRect(4, -16, 13, 16);
+
+                ctx.fillStyle = '#1d4ed8';
+                ctx.beginPath();
+                ctx.roundRect(-19, -90 + bob, 38, 44, 6);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(-16, -62 + bob, 32, 12);
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(-10, -62 + bob, 6, 12);
+                ctx.fillRect(4, -62 + bob, 6, 12);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(4, -76 + bob, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fed7aa';
+                ctx.beginPath();
+                ctx.arc(2, -104 + bob, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#1d4ed8';
+                ctx.beginPath();
+                ctx.arc(2, -106 + bob, 14.5, Math.PI, Math.PI * 2.15);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText('A', 2, -109 + bob);
+
+                const punchExt = this.state === 'ATTACK' ? 36 : (this.state === 'BLAST' ? 26 : 0);
+                const sx = 22 + punchExt;
+                const sy = -72 + bob;
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.arc(sx, sy, 22, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(sx, sy, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.arc(sx, sy, 11, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#1d4ed8';
+                ctx.beginPath();
+                ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 10. BLACK PANTHER
+            drawBlackPanther(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 11) * 3 : 0;
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(-15, -48, 11, 48);
+                ctx.fillRect(5, -48, 11, 48);
+
+                ctx.beginPath();
+                ctx.roundRect(-19, -90 + bob, 38, 44, 7);
+                ctx.fill();
+
+                ctx.strokeStyle = '#c084fc';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(2, -88 + bob, 14, 0.2, Math.PI - 0.2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#090d16';
+                ctx.beginPath();
+                ctx.arc(2, -104 + bob, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(-8, -114 + bob);
+                ctx.lineTo(-10, -124 + bob);
+                ctx.lineTo(-1, -116 + bob);
+                ctx.moveTo(6, -114 + bob);
+                ctx.lineTo(9, -124 + bob);
+                ctx.lineTo(13, -113 + bob);
+                ctx.fill();
+
+                ctx.fillStyle = '#e9d5ff';
+                ctx.beginPath();
+                ctx.ellipse(9, -105 + bob, 4.5, 2, -0.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                const punchExt = this.state === 'ATTACK' ? 38 : (this.state === 'BLAST' ? 26 : 0);
+                ctx.strokeStyle = '#090d16';
+                ctx.lineWidth = 10;
+                ctx.beginPath();
+                ctx.moveTo(10, -78 + bob);
+                ctx.lineTo(26 + punchExt, -68 + bob);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 2;
+                for (let g = -4; g <= 4; g += 4) {
+                    ctx.beginPath();
+                    ctx.moveTo(28 + punchExt, -68 + bob + g);
+                    ctx.lineTo(38 + punchExt, -66 + bob + g);
+                    ctx.stroke();
+                }
+            }
+
+            // 11. IRON MAN
+            drawIronMan(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 9) * 2.5 : 0;
+                ctx.fillStyle = '#b91c1c';
+                ctx.fillRect(-15, -48, 11, 48);
+                ctx.fillRect(5, -48, 11, 48);
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(-14, -34, 9, 14);
+                ctx.fillRect(6, -34, 9, 14);
+
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.roundRect(-20, -90 + bob, 40, 44, 7);
+                ctx.fill();
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(-12, -70 + bob, 24, 16);
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(6, -77 + bob, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.arc(2, -104 + bob, 14.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.roundRect(1, -112 + bob, 13, 18, 4);
+                ctx.fill();
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(6, -107 + bob, 7, 3);
+
+                const punchExt = this.state === 'ATTACK' ? 36 : (this.state === 'BLAST' ? 28 : 0);
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineWidth = 10;
+                ctx.beginPath();
+                ctx.moveTo(12, -80 + bob);
+                ctx.lineTo(28 + punchExt, -74 + bob);
+                ctx.stroke();
+
+                ctx.fillStyle = '#7dd3fc';
+                ctx.beginPath();
+                ctx.arc(31 + punchExt, -74 + bob, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 12. THOR
+            drawThor(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 8) * 2.5 : 0;
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.moveTo(-14, -90 + bob);
+                ctx.lineTo(-34 - Math.sin(this.animTime * 8) * 5, -10);
+                ctx.lineTo(-8, -10);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-15, -48, 12, 48);
+                ctx.fillRect(5, -48, 12, 48);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.roundRect(-21, -92 + bob, 42, 46, 7);
+                ctx.fill();
+
+                ctx.fillStyle = '#cbd5e1';
+                [-82, -68].forEach(dy => {
+                    ctx.beginPath();
+                    ctx.arc(-4, dy + bob, 4.5, 0, Math.PI * 2);
+                    ctx.arc(10, dy + bob, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(-2, -104 + bob, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fed7aa';
+                ctx.beginPath();
+                ctx.arc(4, -105 + bob, 13, 0, Math.PI * 2);
+                ctx.fill();
+
+                const punchExt = this.state === 'ATTACK' ? 38 : (this.state === 'BLAST' ? 28 : 0);
+                ctx.strokeStyle = '#fed7aa';
+                ctx.lineWidth = 10;
+                ctx.beginPath();
+                ctx.moveTo(12, -82 + bob);
+                ctx.lineTo(28 + punchExt, -74 + bob);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#78350f';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(28 + punchExt, -74 + bob);
+                ctx.lineTo(44 + punchExt, -88 + bob);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(35 + punchExt, -102 + bob, 22, 15, 3);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // 13. THANOS
+            drawThanos(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 7) * 2.5 : 0;
+                ctx.fillStyle = '#1e1b4b';
+                ctx.fillRect(-20, -50, 16, 50);
+                ctx.fillRect(6, -50, 16, 50);
+                ctx.fillStyle = '#eab308';
+                ctx.fillRect(-21, -24, 18, 24);
+                ctx.fillRect(5, -24, 18, 24);
+
+                ctx.fillStyle = '#a855f7';
+                ctx.beginPath();
+                ctx.roundRect(-26, -98 + bob, 52, 50, 9);
+                ctx.fill();
+                ctx.fillStyle = '#eab308';
+                ctx.beginPath();
+                ctx.roundRect(-24, -96 + bob, 48, 24, 6);
+                ctx.fill();
+
+                ctx.fillStyle = '#a855f7';
+                ctx.beginPath();
+                ctx.arc(2, -114 + bob, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#eab308';
+                ctx.beginPath();
+                ctx.arc(2, -118 + bob, 16, Math.PI, Math.PI * 2);
+                ctx.fill();
+
+                const punchExt = this.state === 'ATTACK' ? 38 : (this.state === 'BLAST' ? 28 : 0);
+                ctx.strokeStyle = '#a855f7';
+                ctx.lineWidth = 13;
+                ctx.beginPath();
+                ctx.moveTo(14, -84 + bob);
+                ctx.lineTo(30 + punchExt, -72 + bob);
+                ctx.stroke();
+
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(33 + punchExt, -72 + bob, 10, 0, Math.PI * 2);
+                ctx.fill();
+                const gemColors = ['#ef4444', '#3b82f6', '#a855f7', '#22c55e', '#f97316'];
+                gemColors.forEach((gc, idx) => {
+                    ctx.fillStyle = gc;
+                    ctx.beginPath();
+                    ctx.arc(30 + punchExt + idx * 2.2, -75 + bob + (idx % 2) * 4, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            // 14. DARTH MAUL
+            drawDarthMaul(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 10) * 3 : 0;
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(-16, -48, 12, 48);
+                ctx.fillRect(5, -48, 12, 48);
+                ctx.beginPath();
+                ctx.roundRect(-19, -90 + bob, 38, 44, 6);
+                ctx.fill();
+
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.arc(2, -104 + bob, 14, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(-4, -114 + bob, 12, 4);
+                ctx.fillRect(4, -100 + bob, 10, 4);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.arc(-4, -118 + bob, 2.5, 0, Math.PI * 2);
+                ctx.arc(5, -119 + bob, 2.5, 0, Math.PI * 2);
+                ctx.arc(12, -115 + bob, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(9, -105 + bob, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                const swing = this.state === 'ATTACK' ? 0.55 : 0;
+                ctx.save();
+                ctx.translate(22, -74 + bob);
+                ctx.rotate(swing);
+                this.drawLightsaber(ctx, -45, 22, 48, -24, '#ef4444');
+                ctx.restore();
+            }
+
+            // 15. DARTH VADER
+            drawDarthVader(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 6) * 2 : 0;
+                ctx.fillStyle = '#020617';
+                ctx.beginPath();
+                ctx.moveTo(-16, -96 + bob);
+                ctx.lineTo(-36 - Math.sin(this.animTime * 6) * 4, 0);
+                ctx.lineTo(24, 0);
+                ctx.lineTo(18, -96 + bob);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-2, -80 + bob, 14, 16);
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(0, -78 + bob, 4, 4);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(6, -78 + bob, 4, 4);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(2, -110 + bob, 16, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(-14, -110 + bob);
+                ctx.lineTo(-18, -96 + bob);
+                ctx.lineTo(18, -96 + bob);
+                ctx.lineTo(14, -110 + bob);
+                ctx.fill();
+
+                ctx.fillStyle = '#475569';
+                ctx.beginPath();
+                ctx.ellipse(9, -110 + bob, 4, 2.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                const punchExt = this.state === 'ATTACK' ? 28 : 0;
+                this.drawLightsaber(ctx, 20 + punchExt, -74 + bob, 64 + punchExt, -114 + bob, '#ef4444');
+            }
+
+            // 16. ANAKIN SKYWALKER
+            drawAnakin(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 9) * 2.5 : 0;
+                ctx.fillStyle = '#1e1b4b';
+                ctx.fillRect(-15, -48, 11, 48);
+                ctx.fillRect(5, -48, 11, 48);
+
+                ctx.fillStyle = '#291d18';
+                ctx.beginPath();
+                ctx.roundRect(-19, -90 + bob, 38, 46, 6);
+                ctx.fill();
+
+                ctx.fillStyle = '#fed7aa';
+                ctx.beginPath();
+                ctx.arc(2, -104 + bob, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#451a03';
+                ctx.beginPath();
+                ctx.arc(0, -108 + bob, 15, Math.PI * 0.85, Math.PI * 2.15);
+                ctx.fill();
+
+                const punchExt = this.state === 'ATTACK' ? 30 : 0;
+                this.drawLightsaber(ctx, 20 + punchExt, -74 + bob, 62 + punchExt, -112 + bob, '#38bdf8');
+            }
+
+            // 17. OBI-WAN KENOBI
+            drawObiWan(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 8) * 2.5 : 0;
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(-15, -48, 11, 48);
+                ctx.fillRect(5, -48, 11, 48);
+
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.roundRect(-18, -90 + bob, 36, 46, 6);
+                ctx.fill();
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(-19, -90 + bob, 12, 46);
+
+                ctx.fillStyle = '#fed7aa';
+                ctx.beginPath();
+                ctx.arc(2, -104 + bob, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#92400e';
+                ctx.beginPath();
+                ctx.arc(0, -108 + bob, 14.5, Math.PI * 0.9, Math.PI * 2.15);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(6, -98 + bob, 8, 0, Math.PI);
+                ctx.fill();
+
+                const punchExt = this.state === 'ATTACK' ? 28 : 0;
+                this.drawLightsaber(ctx, 20 + punchExt, -76 + bob, 58 + punchExt, -116 + bob, '#0ea5e9');
+            }
+
+            // 18. AHSOKA TANO
+            drawAhsoka(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 11) * 3 : 0;
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-14, -46, 10, 46);
+                ctx.fillRect(5, -46, 10, 46);
+                ctx.beginPath();
+                ctx.roundRect(-17, -86 + bob, 34, 42, 6);
+                ctx.fill();
+
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(2, -100 + bob, 13, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.moveTo(-10, -102 + bob);
+                ctx.lineTo(-14, -124 + bob);
+                ctx.lineTo(0, -110 + bob);
+                ctx.lineTo(8, -122 + bob);
+                ctx.lineTo(12, -102 + bob);
+                ctx.lineTo(-18, -74 + bob);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(-12, -114 + bob);
+                ctx.lineTo(-5, -114 + bob);
+                ctx.moveTo(-14, -90 + bob);
+                ctx.lineTo(-8, -90 + bob);
+                ctx.stroke();
+
+                const punchExt = this.state === 'ATTACK' ? 30 : 0;
+                this.drawLightsaber(ctx, 18 + punchExt, -74 + bob, 58 + punchExt, -108 + bob, '#e0f2fe');
+                this.drawLightsaber(ctx, -6, -68 + bob, -38 - punchExt * 0.5, -52 + bob, '#bae6fd');
             }
         }
 
@@ -1998,7 +2641,6 @@
                 canvas.height = window.innerHeight;
                 const groundY = this.getGroundY();
 
-                // Reajustar luchadores si el usuario gira el móvil o tablet en plena partida
                 [this.p1, this.p2].forEach(f => {
                     if (!f) return;
                     if (f.grounded || f.y > groundY) {
@@ -2161,7 +2803,7 @@
                 this.screenShake = 12;
 
                 if (this.p2.isCPU) {
-                    const cpuPush = this.difficulty === 'easy' ? 14 : (this.difficulty === 'normal' ? 23 : 33);
+                    const cpuPush = this.difficulty === 'easy' ? 11 : (this.difficulty === 'normal' ? 18 : 26);
                     this.clashBalance -= cpuPush * dt;
                 }
 
@@ -2175,7 +2817,7 @@
                     sound.playExplosion();
                     this.screenShake = 28;
                     this.spawnBurst(loser.x, loser.y - loser.height * 0.5, '#facc15', 45);
-                    loser.receiveDamage(310, winner.facing * 650, -360, winner, true);
+                    loser.receiveDamage(300, winner.facing * 650, -360, winner, true);
                 }
             }
 
@@ -2494,11 +3136,11 @@
 
             if (game && game.clashActive) {
                 if (['KeyF', 'KeyG', 'KeyH', 'Space'].includes(e.code)) {
-                    game.clashBalance += 3.2;
+                    game.clashBalance += 3.5;
                     sound.playChargeTick();
                 }
                 if (['KeyK', 'KeyL', 'KeyP', 'Semicolon', 'Enter'].includes(e.code)) {
-                    game.clashBalance -= 3.2;
+                    game.clashBalance -= 3.5;
                     sound.playChargeTick();
                 }
             }
@@ -2635,7 +3277,7 @@
                 if (isDown) {
                     btn.classList.add('pressed');
                     if (game && game.clashActive && ['attack', 'blast', 'ultimate'].includes(action)) {
-                        game.clashBalance += (player === '1' ? 4.2 : -4.2);
+                        game.clashBalance += (player === '1' ? 4.5 : -4.5);
                         sound.playChargeTick();
                     }
                 } else {
@@ -2673,7 +3315,7 @@
 
         const game = new GameManager();
 
-        // Renderizar cuadrículas compactas de selección de los 8 personajes para J1 y J2/CPU
+        // Renderizar cuadrículas compactas de selección de los 18 personajes para J1 y J2/CPU
         function renderRosterGrids() {
             const p1Grid = document.getElementById('p1RosterGrid');
             const p2Grid = document.getElementById('p2RosterGrid');
@@ -2685,14 +3327,14 @@
                 const isSelectedP1 = game.p1Choice === char.id;
                 const btn1 = document.createElement('button');
                 btn1.type = 'button';
-                btn1.className = `flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg border-2 transition cursor-pointer ${
+                btn1.className = `flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border transition cursor-pointer overflow-hidden ${
                     isSelectedP1
-                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_12px_rgba(56,189,248,0.5)]`
-                        : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-80 hover:opacity-100'
+                        ? `${char.borderClass} border-2 bg-slate-800 shadow-[0_0_10px_rgba(56,189,248,0.5)]`
+                        : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-85 hover:opacity-100'
                 }`;
                 btn1.innerHTML = `
-                    <span class="text-base sm:text-xl leading-none">${char.icon}</span>
-                    <span class="font-anime text-[10px] sm:text-xs tracking-wide mt-0.5 leading-none ${isSelectedP1 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
+                    <span class="text-sm sm:text-base leading-none">${char.icon}</span>
+                    <span class="font-anime text-[9px] sm:text-[10px] tracking-wide mt-0.5 leading-none truncate w-full text-center ${isSelectedP1 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
                 `;
                 btn1.addEventListener('click', () => {
                     game.p1Choice = char.id;
@@ -2704,14 +3346,14 @@
                 const isSelectedP2 = game.p2Choice === char.id;
                 const btn2 = document.createElement('button');
                 btn2.type = 'button';
-                btn2.className = `flex flex-col items-center justify-center py-1.5 px-0.5 rounded-lg border-2 transition cursor-pointer ${
+                btn2.className = `flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border transition cursor-pointer overflow-hidden ${
                     isSelectedP2
-                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_12px_rgba(168,85,247,0.5)]`
-                        : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-80 hover:opacity-100'
+                        ? `${char.borderClass} border-2 bg-slate-800 shadow-[0_0_10px_rgba(168,85,247,0.5)]`
+                        : 'border-slate-800 bg-slate-950/75 hover:border-slate-600 opacity-85 hover:opacity-100'
                 }`;
                 btn2.innerHTML = `
-                    <span class="text-base sm:text-xl leading-none">${char.icon}</span>
-                    <span class="font-anime text-[10px] sm:text-xs tracking-wide mt-0.5 leading-none ${isSelectedP2 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
+                    <span class="text-sm sm:text-base leading-none">${char.icon}</span>
+                    <span class="font-anime text-[9px] sm:text-[10px] tracking-wide mt-0.5 leading-none truncate w-full text-center ${isSelectedP2 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
                 `;
                 btn2.addEventListener('click', () => {
                     game.p2Choice = char.id;
@@ -2744,16 +3386,16 @@
         // Eventos UI del Menú
         document.getElementById('mode1P').addEventListener('click', () => {
             game.mode = '1P';
-            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
-            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.remove('opacity-40', 'pointer-events-none');
             document.getElementById('p2ColumnTitle').textContent = '4. Rival (CPU)';
         });
 
         document.getElementById('mode2P').addEventListener('click', () => {
             game.mode = '2P';
-            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
-            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-1 px-2 rounded-lg text-[11px] border border-amber-200 cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-2 rounded-lg text-[11px] border border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.add('opacity-40', 'pointer-events-none');
             document.getElementById('p2ColumnTitle').textContent = '4. Jugador 2';
         });
@@ -2762,9 +3404,9 @@
             btn.addEventListener('click', () => {
                 game.difficulty = btn.getAttribute('data-diff');
                 document.querySelectorAll('.diff-btn').forEach(b => {
-                    b.className = 'diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1.5 px-1.5 rounded-lg text-[11px] cursor-pointer transition';
+                    b.className = 'diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-1 px-1.5 rounded-lg text-[11px] cursor-pointer transition';
                 });
-                btn.className = 'diff-btn bg-purple-600 text-white font-bold py-1.5 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition';
+                btn.className = 'diff-btn bg-purple-600 text-white font-bold py-1 px-1.5 rounded-lg text-[11px] border border-purple-300 cursor-pointer transition';
             });
         });
 
