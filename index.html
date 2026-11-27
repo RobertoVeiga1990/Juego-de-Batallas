@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Majin Buu vs Bills - Duelo Cósmico</title>
+    <title>Duelo Multiverso - 8 Luchadores</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
     <style>
@@ -42,7 +42,6 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
         }
 
-        /* Controles táctiles ergonómicos para tablet */
         .touch-btn {
             background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(6px);
@@ -89,9 +88,6 @@
             0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.8)); transform: scale(1); }
             50% { filter: drop-shadow(0 0 22px rgba(239, 68, 68, 1)); transform: scale(1.06); }
         }
-        .animate-clash {
-            animation: pulseGlow 0.3s infinite;
-        }
     </style>
 </head>
 <body class="relative w-full h-full select-none">
@@ -121,7 +117,7 @@
         </button>
     </div>
 
-    <!-- HUD DE COMBATE (BARRAS DE VIDA, KI Y TIEMPO) -->
+    <!-- HUD DE COMBATE -->
     <div id="battleHUD" class="hidden fixed top-0 inset-x-0 z-20 px-3 pt-2 sm:px-8 sm:pt-4 pointer-events-none">
         <div class="max-w-6xl mx-auto flex items-start justify-between gap-2 sm:gap-6">
             
@@ -133,18 +129,16 @@
                     </div>
                     <div class="flex-1">
                         <div class="flex justify-between items-baseline">
-                            <span id="p1NameHUD" class="font-anime text-lg sm:text-2xl tracking-wider text-pink-300 text-stroke-sm">MAJIN BUU</span>
+                            <span id="p1NameHUD" class="font-anime text-lg sm:text-2xl tracking-wider text-pink-300 text-stroke-sm">KID BUU</span>
                             <span id="p1ComboText" class="hidden font-anime text-base sm:text-xl text-amber-400 text-stroke-sm">2 HITS!</span>
                         </div>
-                        <!-- Barra de Salud P1 -->
                         <div class="w-full h-4 sm:h-5 bg-slate-950/90 rounded-full p-0.5 border border-slate-500 shadow-inner overflow-hidden">
                             <div id="p1HealthBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-lime-400 to-yellow-300 transition-all duration-100" style="width: 100%;"></div>
                         </div>
-                        <!-- Barra de Ki P1 -->
                         <div class="w-4/5 h-2 sm:h-2.5 bg-slate-950/90 rounded-full p-0.5 border border-cyan-800 mt-1 overflow-hidden">
                             <div id="p1KiBar" class="h-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-white transition-all duration-75" style="width: 30%;"></div>
                         </div>
-                        <div id="p1KiLabel" class="text-[10px] sm:text-xs font-bold text-cyan-300 mt-0.5 tracking-wider">KI: 30%</div>
+                        <div id="p1KiLabel" class="text-[10px] sm:text-xs font-bold text-cyan-300 mt-0.5 tracking-wider">KI: 35%</div>
                     </div>
                 </div>
             </div>
@@ -154,7 +148,7 @@
                 <div class="bg-slate-950/90 border-2 border-amber-400 rounded-2xl px-3 py-1 sm:px-5 sm:py-1.5 shadow-[0_0_20px_rgba(251,191,36,0.4)]">
                     <span id="timerText" class="font-anime text-2xl sm:text-4xl text-amber-300">99</span>
                 </div>
-                <span class="text-[10px] font-bold tracking-widest text-amber-200/80 mt-0.5 uppercase">Planeta Supremo</span>
+                <span class="text-[10px] font-bold tracking-widest text-amber-200/80 mt-0.5 uppercase">Arena Multiverso</span>
             </div>
 
             <!-- JUGADOR 2 / CPU -->
@@ -168,15 +162,13 @@
                             <span id="p2NameHUD" class="font-anime text-lg sm:text-2xl tracking-wider text-purple-300 text-stroke-sm">BILLS (CPU)</span>
                             <span id="p2ComboText" class="hidden font-anime text-base sm:text-xl text-amber-400 text-stroke-sm">2 HITS!</span>
                         </div>
-                        <!-- Barra de Salud P2 -->
                         <div class="w-full h-4 sm:h-5 bg-slate-950/90 rounded-full p-0.5 border border-slate-500 shadow-inner overflow-hidden flex justify-end">
                             <div id="p2HealthBar" class="h-full rounded-full bg-gradient-to-l from-emerald-500 via-lime-400 to-yellow-300 transition-all duration-100" style="width: 100%;"></div>
                         </div>
-                        <!-- Barra de Ki P2 -->
                         <div class="w-4/5 h-2 sm:h-2.5 bg-slate-950/90 rounded-full p-0.5 border border-purple-800 mt-1 overflow-hidden flex justify-end">
                             <div id="p2KiBar" class="h-full rounded-full bg-gradient-to-l from-fuchsia-600 via-purple-400 to-white transition-all duration-75" style="width: 30%;"></div>
                         </div>
-                        <div id="p2KiLabel" class="text-[10px] sm:text-xs font-bold text-purple-300 mt-0.5 tracking-wider">KI: 30%</div>
+                        <div id="p2KiLabel" class="text-[10px] sm:text-xs font-bold text-purple-300 mt-0.5 tracking-wider">KI: 35%</div>
                     </div>
                 </div>
             </div>
@@ -184,7 +176,7 @@
         </div>
     </div>
 
-    <!-- ANUNCIO CENTRAL DE COMBATE (¡A PELEAR!, K.O., CHOQUE DE PODERES) -->
+    <!-- ANUNCIO CENTRAL DE COMBATE -->
     <div id="centerBanner" class="hidden fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-center px-4">
         <h2 id="bannerTitle" class="font-anime text-5xl sm:text-8xl text-amber-400 text-stroke text-center transform scale-100 transition-transform">
             ¡A PELEAR!
@@ -192,39 +184,36 @@
         <p id="bannerSub" class="font-bold text-base sm:text-2xl text-white bg-black/75 px-4 py-1.5 rounded-full border border-amber-400/60 mt-2 text-center"></p>
     </div>
 
-    <!-- MENÚ PRINCIPAL Y SELECCIÓN -->
-    <div id="mainMenu" class="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
-        <div class="max-w-3xl w-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-3xl p-5 sm:p-8 shadow-[0_0_50px_rgba(168,85,247,0.45)] flex flex-col gap-5 my-auto">
+    <!-- MENÚ PRINCIPAL Y SELECCIÓN DE 8 LUCHADORES -->
+    <div id="mainMenu" class="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="max-w-4xl w-full bg-gradient-to-b from-slate-900 via-indigo-950/95 to-slate-950 border-2 border-amber-400/70 rounded-3xl p-4 sm:p-6 shadow-[0_0_50px_rgba(168,85,247,0.45)] flex flex-col gap-3.5 my-auto">
             
             <!-- Título -->
             <div class="text-center">
-                <div class="inline-block bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full mb-1 tracking-widest uppercase">
-                    Dragon Ball Super • Batalla por el Pudín
+                <div class="inline-block bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full mb-1 tracking-widest uppercase">
+                    Crossover Definitivo • 8 Luchadores
                 </div>
-                <h1 class="font-anime text-4xl sm:text-6xl md:text-7xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-purple-400 drop-shadow-[0_4px_4px_rgba(0,0,0,0.9)]">
-                    MAJIN BUU VS BILLS
+                <h1 class="font-anime text-3xl sm:text-5xl md:text-6xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 drop-shadow-[0_4px_4px_rgba(0,0,0,0.9)]">
+                    BATALLA DE LEYENDAS
                 </h1>
-                <p class="text-slate-300 text-xs sm:text-sm mt-1">¡Desata tu Ki, domina los combos y gana el choque de poderes definitivo!</p>
             </div>
 
             <!-- Opciones de Modo y Dificultad -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Modo de Juego -->
-                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3">
-                    <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">1. Modo de Juego</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-2.5">
+                    <label class="block text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1.5">1. Modo de Juego</label>
                     <div class="grid grid-cols-2 gap-2">
-                        <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-2.5 px-3 rounded-lg text-xs sm:text-sm border-2 border-amber-200 cursor-pointer transition">
-                            👤 1 Jugador (Tablet / PC)
+                        <button id="mode1P" class="mode-btn bg-amber-500 text-slate-950 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-amber-200 cursor-pointer transition">
+                            👤 1 Jugador (vs CPU)
                         </button>
-                        <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2.5 px-3 rounded-lg text-xs sm:text-sm border-2 border-transparent cursor-pointer transition">
+                        <button id="mode2P" class="mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-transparent cursor-pointer transition">
                             👥 2 Jugadores (Misma Tablet)
                         </button>
                     </div>
                 </div>
 
-                <!-- Dificultad CPU -->
-                <div id="difficultyBox" class="bg-slate-900/80 border border-slate-700 rounded-xl p-3">
-                    <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">2. Nivel de la CPU</label>
+                <div id="difficultyBox" class="bg-slate-900/80 border border-slate-700 rounded-xl p-2.5">
+                    <label class="block text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1.5">2. Nivel de la CPU</label>
                     <div class="grid grid-cols-3 gap-1.5">
                         <button data-diff="easy" class="diff-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2 rounded-lg text-xs cursor-pointer transition">
                             Fácil
@@ -239,53 +228,34 @@
                 </div>
             </div>
 
-            <!-- Selección de Luchador (Jugador 1) -->
-            <div>
-                <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 text-center">3. Elige tu Luchador (Jugador 1)</label>
-                <div class="grid grid-cols-2 gap-3 sm:gap-5">
-                    <!-- Tarjeta Majin Buu -->
-                    <div id="selectBuu" class="char-card cursor-pointer rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-pink-950/90 to-slate-900 border-2 border-pink-400 shadow-[0_0_25px_rgba(244,114,182,0.35)] transition transform hover:scale-[1.02]">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-anime text-2xl sm:text-3xl text-pink-300">MAJIN BUU</span>
-                            <span class="text-xs bg-pink-500/30 border border-pink-400 text-pink-200 px-2 py-0.5 rounded-full font-bold">TANQUE / REGEN</span>
-                        </div>
-                        <p class="text-xs text-slate-300 mb-2">Alta resistencia, golpes pesados y <span class="text-pink-300 font-bold">Aliento de Chocolate / Rayo de Vapor</span> devastador.</p>
-                        <div class="text-[11px] text-amber-300 font-bold">⚡ Definitivo: Explosión de Furia Rosa</div>
+            <!-- Selección de Luchador J1 y Rival J2/CPU -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- Columna Jugador 1 -->
+                <div class="bg-slate-900/75 border border-cyan-500/40 rounded-2xl p-3">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider">3. Jugador 1 (Tú)</span>
+                        <span id="p1SelectedBadge" class="text-xs font-anime tracking-wider bg-pink-600 text-white px-2.5 py-0.5 rounded-full">KID BUU</span>
                     </div>
+                    <div id="p1RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
+                </div>
 
-                    <!-- Tarjeta Bills -->
-                    <div id="selectBeerus" class="char-card cursor-pointer rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-purple-950/80 to-slate-900 border-2 border-slate-700 hover:border-purple-400 transition transform hover:scale-[1.02]">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-anime text-2xl sm:text-3xl text-purple-300">BILLS (BEERUS)</span>
-                            <span class="text-xs bg-purple-500/30 border border-purple-400 text-purple-200 px-2 py-0.5 rounded-full font-bold">VELOZ / HAKAI</span>
-                        </div>
-                        <p class="text-xs text-slate-300 mb-2">Velocidad divina, combos rápidos y la <span class="text-purple-300 font-bold">Esfera de la Destrucción</span> imparable.</p>
-                        <div class="text-[11px] text-amber-300 font-bold">⚡ Definitivo: Sol de la Destrucción (Hakai)</div>
+                <!-- Columna Jugador 2 / CPU -->
+                <div class="bg-slate-900/75 border border-purple-500/40 rounded-2xl p-3">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="p2ColumnTitle" class="text-xs font-bold text-purple-300 uppercase tracking-wider">4. Rival (CPU)</span>
+                        <span id="p2SelectedBadge" class="text-xs font-anime tracking-wider bg-purple-600 text-white px-2.5 py-0.5 rounded-full">BILLS</span>
                     </div>
+                    <div id="p2RosterGrid" class="grid grid-cols-4 gap-1.5"></div>
                 </div>
             </div>
 
-            <!-- Guía Rápida de Controles -->
-            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div>
-                    <div class="font-bold text-cyan-400 mb-1 flex items-center gap-1">📱 CONTROLES TÁCTILES (TABLET):</div>
-                    <div class="text-slate-300 space-y-1">
-                        <div>• <b>Pulgar Izquierdo:</b> Joystick suave 360° (Mover, Saltar ↑, Cubrirse ↓).</div>
-                        <div>• <b>Pulgar Derecho:</b> Botones grandes <b>GOLPE</b>, <b>KI</b>, <b>CARGAR</b>, <b>TELETRANSPORTE</b> y <b>DEFINITIVO</b> (100% Ki).</div>
-                        <div>• <b>Modo 2P en Tablet:</b> Pantalla dividida táctil para jugar cara a cara en la misma tablet.</div>
-                    </div>
-                </div>
-                <div class="border-t md:border-t-0 md:border-l border-slate-800 pt-2 md:pt-0 md:pl-3">
-                    <div class="font-bold text-purple-400 mb-1 flex items-center gap-1">⌨️ CONTROLES TECLADO (OPCIONAL):</div>
-                    <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-slate-300">
-                        <span><kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-white">WASD</kbd> J1 Mover / <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-white">F G H R Q</kbd></span>
-                        <span><kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-white">Flechas</kbd> J2 Mover / <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-white">K L P M O</kbd></span>
-                    </div>
-                </div>
+            <!-- Ficha rápida del duelo seleccionado -->
+            <div id="matchupPreview" class="bg-slate-950/85 border border-slate-800 rounded-xl p-2.5 text-center text-xs text-slate-300">
+                <span class="text-pink-400 font-bold">KID BUU (Forma Final)</span> [Explosión Planetaria] <span class="text-amber-400 font-anime text-base mx-1">VS</span> <span class="text-purple-400 font-bold">BILLS</span> [Sol de la Destrucción]
             </div>
 
             <!-- Botón Iniciar -->
-            <button id="btnStartFight" class="w-full py-3.5 sm:py-4 rounded-2xl font-anime text-2xl sm:text-4xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_30px_rgba(251,191,36,0.6)] transform active:scale-95 transition cursor-pointer">
+            <button id="btnStartFight" class="w-full py-3 sm:py-3.5 rounded-2xl font-anime text-2xl sm:text-4xl tracking-widest text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-yellow-200 shadow-[0_0_30px_rgba(251,191,36,0.6)] transform active:scale-95 transition cursor-pointer">
                 🔥 ¡COMENZAR BATALLA! 🔥
             </button>
         </div>
@@ -295,10 +265,8 @@
     <div id="gameOverModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="max-w-md w-full bg-gradient-to-b from-slate-900 to-indigo-950 border-2 border-amber-400 rounded-3xl p-6 sm:p-8 text-center shadow-[0_0_50px_rgba(251,191,36,0.5)]">
             <div class="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1">Resultado del Combate</div>
-            <h2 id="winnerTitle" class="font-anime text-4xl sm:text-6xl text-amber-400 text-stroke mb-2">¡BILLS GANA!</h2>
-            <p id="winnerQuote" class="text-slate-200 italic text-sm sm:text-base mb-6 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
-                "Antes de la creación viene la destrucción... ¡y ahora tráeme mi pudín!"
-            </p>
+            <h2 id="winnerTitle" class="font-anime text-4xl sm:text-6xl text-amber-400 text-stroke mb-2">¡GANADOR!</h2>
+            <p id="winnerQuote" class="text-slate-200 italic text-sm sm:text-base mb-6 bg-slate-950/70 p-3 rounded-xl border border-slate-800"></p>
             <div class="flex flex-col sm:flex-row gap-3">
                 <button id="btnRematch" class="flex-1 py-3 rounded-xl font-anime text-2xl tracking-wider bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 hover:brightness-110 shadow-lg cursor-pointer transition">
                     🔄 REVANCHA
@@ -310,24 +278,19 @@
         </div>
     </div>
 
-    <!-- CONTROLES TÁCTILES EN PANTALLA: MODO 1 JUGADOR (JOYSTICK 360° + BOTONES ERGONÓMICOS) -->
+    <!-- CONTROLES TÁCTILES: MODO 1 JUGADOR -->
     <div id="touchControls1P" class="hidden fixed inset-x-0 bottom-3 z-30 px-4 sm:px-8 flex justify-between items-end pointer-events-none">
-        <!-- JOYSTICK VIRTUAL SUAVE DE 360° (PULGAR IZQUIERDO) -->
         <div class="pointer-events-auto flex flex-col items-center gap-1">
             <div id="virtualJoystick" class="joystick-base relative w-36 h-36 sm:w-44 sm:h-44 rounded-full flex items-center justify-center">
-                <!-- Indicadores direccionales sutiles -->
                 <span class="absolute top-2 text-xs text-white/40 font-bold">▲ SALTAR</span>
                 <span class="absolute bottom-2 text-xs text-amber-300/60 font-bold">▼ CUBRIR</span>
                 <span class="absolute left-3 text-sm text-white/40 font-bold">◀</span>
                 <span class="absolute right-3 text-sm text-white/40 font-bold">▶</span>
-                <!-- Palanca central móvil -->
                 <div id="joystickStick" class="joystick-stick w-14 h-14 sm:w-16 sm:h-16 rounded-full"></div>
             </div>
         </div>
 
-        <!-- BOTONES DE ACCIÓN ERGONÓMICOS (PULGAR DERECHO) -->
         <div class="pointer-events-auto flex flex-col items-end gap-2.5">
-            <!-- Fila Superior: Teletransporte, Cargar Ki y Definitivo -->
             <div class="flex items-center gap-2.5 sm:gap-3">
                 <button data-player="1" data-action="dash" class="touch-btn w-16 h-16 sm:w-20 sm:h-20 rounded-full border-cyan-400/70 text-cyan-200 flex-col">
                     <span class="text-lg sm:text-xl">💨</span>
@@ -342,11 +305,10 @@
                     <span class="text-[10px] sm:text-xs font-extrabold">DEFINITIVO</span>
                 </button>
             </div>
-            <!-- Fila Inferior: Ki y Golpe Principal (Extra grandes para el pulgar) -->
             <div class="flex items-center gap-3 sm:gap-4 pr-2">
                 <button data-player="1" data-action="blast" class="touch-btn w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-purple-950/80 border-purple-400 text-purple-200 flex-col">
                     <span class="text-2xl sm:text-3xl">🔮</span>
-                    <span class="text-xs sm:text-sm font-extrabold">KI</span>
+                    <span class="text-xs sm:text-sm font-extrabold">PODER</span>
                 </button>
                 <button data-player="1" data-action="attack" class="touch-btn w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-rose-950/85 border-rose-400 text-rose-100 flex-col shadow-[0_0_20px_rgba(244,63,94,0.4)]">
                     <span class="text-3xl sm:text-4xl">👊</span>
@@ -356,9 +318,8 @@
         </div>
     </div>
 
-    <!-- CONTROLES TÁCTILES EN PANTALLA DIVIDIDA: MODO 2 JUGADORES EN MISMA TABLET -->
+    <!-- CONTROLES TÁCTILES: MODO 2 JUGADORES EN MISMA TABLET -->
     <div id="touchControls2P" class="hidden fixed inset-x-0 bottom-2 z-30 px-2 sm:px-4 flex justify-between items-end pointer-events-none">
-        <!-- LADO IZQUIERDO: JUGADOR 1 -->
         <div class="pointer-events-auto flex items-end gap-1.5 bg-pink-950/35 p-2 rounded-2xl border border-pink-400/30">
             <div class="grid grid-cols-3 gap-1 w-28 h-28 sm:w-32 sm:h-32">
                 <div></div>
@@ -372,17 +333,16 @@
                 <button data-player="1" data-action="charge" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-cyan-200 flex-col"><span>⚡</span><span>KI+</span></button>
                 <button id="btnUltSplitP1" data-player="1" data-action="ultimate" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-amber-200 flex-col"><span>🔥</span><span>ULT</span></button>
                 <button data-player="1" data-action="attack" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-rose-200 flex-col"><span>👊</span><span>GOLPE</span></button>
-                <button data-player="1" data-action="blast" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-purple-200 flex-col"><span>🔮</span><span>KI</span></button>
+                <button data-player="1" data-action="blast" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-purple-200 flex-col"><span>🔮</span><span>PODER</span></button>
             </div>
         </div>
 
-        <!-- LADO DERECHO: JUGADOR 2 -->
         <div class="pointer-events-auto flex items-end gap-1.5 bg-purple-950/35 p-2 rounded-2xl border border-purple-400/30">
             <div class="grid grid-cols-2 gap-1.5">
                 <button data-player="2" data-action="charge" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-cyan-200 flex-col"><span>⚡</span><span>KI+</span></button>
                 <button id="btnUltSplitP2" data-player="2" data-action="ultimate" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-amber-200 flex-col"><span>🔥</span><span>ULT</span></button>
                 <button data-player="2" data-action="attack" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-rose-200 flex-col"><span>👊</span><span>GOLPE</span></button>
-                <button data-player="2" data-action="blast" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-purple-200 flex-col"><span>🔮</span><span>KI</span></button>
+                <button data-player="2" data-action="blast" class="touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl text-[10px] text-purple-200 flex-col"><span>🔮</span><span>PODER</span></button>
             </div>
             <div class="grid grid-cols-3 gap-1 w-28 h-28 sm:w-32 sm:h-32">
                 <div></div>
@@ -398,8 +358,183 @@
     <script>
         /**
          * ============================================================================
+         * BASE DE DATOS DE LOS 8 LUCHADORES DEL MULTIVERSO
+         * ============================================================================
+         */
+        const CHARACTERS = {
+            kidbuu: {
+                id: 'kidbuu',
+                name: 'KID BUU',
+                shortName: 'KID BUU',
+                icon: '🩷',
+                badgeBg: 'bg-pink-600',
+                borderClass: 'border-pink-400',
+                textClass: 'text-pink-300',
+                maxHp: 1020,
+                speed: 455,
+                jumpForce: -840,
+                width: 60,
+                height: 106,
+                meleeDamage: 46,
+                kiColor: '#f472b6',
+                auraColor: '#ec4899',
+                ultColor: '#db2777',
+                ultCore: '#fdf2f8',
+                ultName: '¡EXPLOSIÓN PLANETARIA!',
+                quote: '“¡Gyaaaah! ¡Kikiki! ¡Kid Buu destruirá todo el planeta!”'
+            },
+            beerus: {
+                id: 'beerus',
+                name: 'BILLS',
+                shortName: 'BILLS',
+                icon: '🐱',
+                badgeBg: 'bg-purple-700',
+                borderClass: 'border-purple-400',
+                textClass: 'text-purple-300',
+                maxHp: 1020,
+                speed: 445,
+                jumpForce: -830,
+                width: 62,
+                height: 126,
+                meleeDamage: 45,
+                kiColor: '#a855f7',
+                auraColor: '#9333ea',
+                ultColor: '#f97316',
+                ultCore: '#fef08a',
+                ultName: '¡SOL DE LA DESTRUCCIÓN!',
+                quote: '“Antes de la creación viene la destrucción... ¡y ahora tráeme mi pudín!”'
+            },
+            lucario: {
+                id: 'lucario',
+                name: 'LUCARIO',
+                shortName: 'LUCARIO',
+                icon: '🐺',
+                badgeBg: 'bg-sky-600',
+                borderClass: 'border-sky-400',
+                textClass: 'text-sky-300',
+                maxHp: 1000,
+                speed: 435,
+                jumpForce: -820,
+                width: 62,
+                height: 118,
+                meleeDamage: 45,
+                kiColor: '#38bdf8',
+                auraColor: '#0284c7',
+                ultColor: '#2563eb',
+                ultCore: '#e0f2fe',
+                ultName: '¡ESFERA AURAL GIGANTE!',
+                quote: '“¡El poder del Aura está conmigo! Tu espíritu de lucha fue admirable.”'
+            },
+            voldemort: {
+                id: 'voldemort',
+                name: 'VOLDEMORT',
+                shortName: 'VOLDEMORT',
+                icon: '🐍',
+                badgeBg: 'bg-emerald-800',
+                borderClass: 'border-emerald-400',
+                textClass: 'text-emerald-300',
+                maxHp: 980,
+                speed: 400,
+                jumpForce: -780,
+                width: 60,
+                height: 128,
+                meleeDamage: 42,
+                kiColor: '#22c55e',
+                auraColor: '#15803d',
+                ultColor: '#16a34a',
+                ultCore: '#dcfce7',
+                ultName: '¡AVADA KEDAVRA!',
+                quote: '“¡Nadie puede detener al Señor Tenebroso! ¡Avada Kedavra!”'
+            },
+            creeper: {
+                id: 'creeper',
+                name: 'CREEPER',
+                shortName: 'CREEPER',
+                icon: '🟩',
+                badgeBg: 'bg-lime-600',
+                borderClass: 'border-lime-400',
+                textClass: 'text-lime-300',
+                maxHp: 1080,
+                speed: 375,
+                jumpForce: -760,
+                width: 62,
+                height: 112,
+                meleeDamage: 48,
+                kiColor: '#84cc16',
+                auraColor: '#65a30d',
+                ultColor: '#ef4444',
+                ultCore: '#ffffff',
+                ultName: '¡DETONACIÓN TERMONUCLEAR!',
+                quote: '“Tssssss... ¡KABOOM! (Victoria explosiva)”'
+            },
+            harry: {
+                id: 'harry',
+                name: 'HARRY POTTER',
+                shortName: 'HARRY',
+                icon: '⚡',
+                badgeBg: 'bg-red-700',
+                borderClass: 'border-amber-400',
+                textClass: 'text-amber-300',
+                maxHp: 990,
+                speed: 415,
+                jumpForce: -800,
+                width: 58,
+                height: 116,
+                meleeDamage: 42,
+                kiColor: '#ef4444',
+                auraColor: '#f59e0b',
+                ultColor: '#e0f2fe',
+                ultCore: '#ffffff',
+                ultName: '¡EXPECTO PATRONUM!',
+                quote: '“¡Expelliarmus! La luz siempre vence a la oscuridad.”'
+            },
+            snake: {
+                id: 'snake',
+                name: 'SERPIENTE',
+                shortName: 'SERPIENTE',
+                icon: '🐉',
+                badgeBg: 'bg-teal-700',
+                borderClass: 'border-teal-400',
+                textClass: 'text-teal-300',
+                maxHp: 1060,
+                speed: 430,
+                jumpForce: -790,
+                width: 82,
+                height: 98,
+                meleeDamage: 47,
+                kiColor: '#10b981',
+                auraColor: '#059669',
+                ultColor: '#a3e635',
+                ultCore: '#fef08a',
+                ultName: '¡TORRENTE DE VENENO REAL!',
+                quote: '“Sssssss... ¡Nadie escapa a los colmillos de la gran víbora!”'
+            },
+            rillaboom: {
+                id: 'rillaboom',
+                name: 'RILLABOOM',
+                shortName: 'RILLABOOM',
+                icon: '🥁',
+                badgeBg: 'bg-green-700',
+                borderClass: 'border-green-400',
+                textClass: 'text-green-300',
+                maxHp: 1160,
+                speed: 365,
+                jumpForce: -770,
+                width: 84,
+                height: 126,
+                meleeDamage: 52,
+                kiColor: '#4ade80',
+                auraColor: '#16a34a',
+                ultColor: '#22c55e',
+                ultCore: '#fef08a',
+                ultName: '¡BATERÍA ASALTO GIGAMAX!',
+                quote: '“¡RILLA-BOOM! ¡El ritmo de la jungla aplasta a cualquier rival!”'
+            }
+        };
+
+        /**
+         * ============================================================================
          * SISTEMA DE AUDIO SINTETIZADO (WEB AUDIO API)
-         * Genera efectos de sonido estilo anime y música arcade sin archivos externos.
          * ============================================================================
          */
         class SoundEngine {
@@ -726,7 +861,6 @@
                 ctx.shadowBlur = this.isUltimate ? 35 : 18;
                 ctx.shadowColor = this.color;
 
-                // Estela de energía
                 const grad = ctx.createLinearGradient(this.x - Math.sign(this.vx) * r * 2.5, this.y, this.x + Math.sign(this.vx) * r, this.y);
                 grad.addColorStop(0, 'transparent');
                 grad.addColorStop(1, this.color);
@@ -735,13 +869,11 @@
                 ctx.ellipse(this.x - Math.sign(this.vx) * r * 0.8, this.y, r * 1.8, r * 0.75, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Esfera exterior
                 ctx.fillStyle = this.color;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Núcleo brillante
                 ctx.fillStyle = this.coreColor;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, r * 0.55, 0, Math.PI * 2);
@@ -752,41 +884,30 @@
 
         /**
          * ============================================================================
-         * CLASE LUCHADOR (MAJIN BUU & BILLS)
+         * CLASE LUCHADOR (SOPORTA LOS 8 PERSONAJES)
          * ============================================================================
          */
         class Fighter {
             constructor(id, isPlayer1, isCPU = false, difficulty = 'normal') {
-                this.id = id; // 'buu' | 'beerus'
+                const cfg = CHARACTERS[id] || CHARACTERS.kidbuu;
+                this.id = cfg.id;
+                this.cfg = cfg;
                 this.isPlayer1 = isPlayer1;
                 this.isCPU = isCPU;
                 this.difficulty = difficulty;
 
-                // Atributos diferenciados por personaje
-                if (id === 'buu') {
-                    this.name = 'MAJIN BUU';
-                    this.maxHp = 1150;
-                    this.speed = 340;
-                    this.jumpForce = -760;
-                    this.width = 76;
-                    this.height = 118;
-                    this.meleeDamage = 48;
-                    this.kiColor = '#f472b6';
-                    this.auraColor = '#ec4899';
-                } else {
-                    this.name = 'BILLS';
-                    this.maxHp = 1000;
-                    this.speed = 445;
-                    this.jumpForce = -830;
-                    this.width = 62;
-                    this.height = 126;
-                    this.meleeDamage = 44;
-                    this.kiColor = '#a855f7';
-                    this.auraColor = '#9333ea';
-                }
+                this.name = cfg.name;
+                this.maxHp = cfg.maxHp;
+                this.speed = cfg.speed;
+                this.jumpForce = cfg.jumpForce;
+                this.width = cfg.width;
+                this.height = cfg.height;
+                this.meleeDamage = cfg.meleeDamage;
+                this.kiColor = cfg.kiColor;
+                this.auraColor = cfg.auraColor;
 
                 this.hp = this.maxHp;
-                this.ki = 35; // Inicia con 35% de Ki
+                this.ki = 35;
                 this.x = isPlayer1 ? 220 : 780;
                 this.y = 0;
                 this.vx = 0;
@@ -794,8 +915,7 @@
                 this.facing = isPlayer1 ? 1 : -1;
                 this.grounded = true;
 
-                // Estados de combate
-                this.state = 'IDLE'; // IDLE, RUN, JUMP, ATTACK, BLAST, CHARGE, BLOCK, HURT, ULTIMATE
+                this.state = 'IDLE';
                 this.stateTimer = 0;
                 this.comboStep = 0;
                 this.comboResetTimer = 0;
@@ -837,19 +957,16 @@
                     if (this.hitDisplayTimer <= 0) this.hitCount = 0;
                 }
 
-                // Regeneración pasiva leve de Majin Buu cuando carga Ki o está tranquilo
-                if (this.id === 'buu' && this.hp > 0 && this.hp < this.maxHp && this.state === 'CHARGE') {
-                    this.hp = Math.min(this.maxHp, this.hp + 12 * dt);
+                // Regeneración leve para Kid Buu y Rillaboom (Campo de Hierba) al cargar Ki
+                if ((this.id === 'kidbuu' || this.id === 'rillaboom') && this.hp > 0 && this.hp < this.maxHp && this.state === 'CHARGE') {
+                    this.hp = Math.min(this.maxHp, this.hp + 11 * dt);
                 }
 
-                // Actualizar imágenes residuales (teletransporte)
                 this.afterimages.forEach(img => img.alpha -= dt * 3.5);
                 this.afterimages = this.afterimages.filter(img => img.alpha > 0);
 
-                // Obtener controles (Humano o IA)
                 const input = this.isCPU ? this.computeAI(dt, opponent) : this.readHumanInput();
 
-                // Gestionar temporizadores de estado bloqueante
                 if (this.stateTimer > 0) {
                     this.stateTimer -= dt;
                     if (this.stateTimer <= 0) {
@@ -861,12 +978,11 @@
 
                 const canAct = !['ATTACK', 'BLAST', 'HURT', 'ULTIMATE'].includes(this.state);
 
-                // Girar automáticamente hacia el oponente cuando puede actuar
                 if (canAct && opponent) {
                     this.facing = opponent.x >= this.x ? 1 : -1;
                 }
 
-                // Teletransporte / Dash rápido
+                // Teletransporte / Aparición / Esquiva rápida
                 if (canAct && input.dash && this.dashCooldown <= 0 && this.ki >= 10) {
                     this.ki -= 10;
                     this.dashCooldown = 1.1;
@@ -878,10 +994,9 @@
                     this.x += dir * 185;
                     this.vy = -120;
                     this.grounded = false;
-                    game.spawnBurst(this.x, this.y - this.height / 2, '#38bdf8', 12);
+                    game.spawnBurst(this.x, this.y - this.height / 2, this.kiColor, 12);
                 }
 
-                // Movimiento, Bloqueo y Carga de Ki
                 if (canAct) {
                     if (input.block && this.grounded) {
                         this.state = 'BLOCK';
@@ -926,7 +1041,7 @@
                         }
                     }
 
-                    // Ataque Cuerpo a Cuerpo (Combo de 3 golpes)
+                    // Ataque Cuerpo a Cuerpo
                     if (input.attack) {
                         this.state = 'ATTACK';
                         this.comboStep = (this.comboStep % 3) + 1;
@@ -936,21 +1051,21 @@
                         this.vx = this.facing * (this.comboStep === 3 ? 280 : 150);
                         sound.playPunch(this.comboStep === 3);
                     }
-                    // Ráfaga de Ki
+                    // Ataque a Distancia / Hechizo / Esfera
                     else if (input.blast && this.ki >= 15) {
                         this.ki -= 15;
                         this.state = 'BLAST';
                         this.stateTimer = 0.26;
                         this.vx = -this.facing * 60;
                         sound.playKiBlast();
-                        const projSpeed = (this.id === 'beerus' ? 760 : 650) * this.facing;
+                        const projSpeed = 720 * this.facing;
                         game.projectiles.push(new Projectile(
                             this,
                             this.x + this.facing * 50,
                             this.y - this.height * 0.58,
                             projSpeed,
                             0,
-                            this.id === 'buu' ? 20 : 16,
+                            18,
                             65,
                             this.kiColor,
                             '#ffffff',
@@ -963,9 +1078,9 @@
                     }
                 }
 
-                // Evaluar impacto cuerpo a cuerpo en la ventana activa del golpe
+                // Evaluar impacto cuerpo a cuerpo
                 if (this.state === 'ATTACK' && !this.attackHasHit && this.stateTimer < 0.18) {
-                    const reach = this.id === 'buu' ? 105 : 98;
+                    const reach = (this.id === 'rillaboom' || this.id === 'snake') ? 112 : 98;
                     const hitX = this.x + this.facing * (reach * 0.65);
                     const dx = Math.abs(hitX - opponent.x);
                     const dy = Math.abs((this.y - this.height * 0.5) - (opponent.y - opponent.height * 0.5));
@@ -981,7 +1096,6 @@
                     }
                 }
 
-                // Física y gravedad
                 const gravity = 1850;
                 this.vy += gravity * dt;
                 this.x += this.vx * dt;
@@ -996,7 +1110,6 @@
                     }
                 }
 
-                // Límites de la arena
                 const margin = 52;
                 if (this.x < margin) {
                     this.x = margin;
@@ -1016,10 +1129,8 @@
                 game.screenShake = 18;
                 game.spawnBurst(this.x, this.y - this.height * 0.5, this.kiColor, 35);
 
-                const ultName = this.id === 'buu' ? '¡EXPLOSIÓN DE FURIA ROSA!' : '¡ESFERA DE LA DESTRUCCIÓN!';
-                game.floatingTexts.push(new FloatingText(this.x, this.y - this.height - 25, ultName, '#facc15', 1.25));
+                game.floatingTexts.push(new FloatingText(this.x, this.y - this.height - 25, this.cfg.ultName, '#facc15', 1.25));
 
-                // Verificar si el oponente también lanzó un definitivo para iniciar CHOQUE DE PODERES
                 const enemyUlt = game.projectiles.find(p => p.active && p.isUltimate && p.owner !== this);
                 if (enemyUlt) {
                     enemyUlt.active = false;
@@ -1027,17 +1138,17 @@
                     return;
                 }
 
-                const speed = (this.id === 'beerus' ? 720 : 640) * this.facing;
+                const speed = 700 * this.facing;
                 game.projectiles.push(new Projectile(
                     this,
                     this.x + this.facing * 65,
                     this.y - this.height * 0.55,
                     speed,
                     0,
-                    48,
-                    240,
-                    this.id === 'buu' ? '#ec4899' : '#f97316',
-                    '#fef08a',
+                    50,
+                    245,
+                    this.cfg.ultColor,
+                    this.cfg.ultCore,
                     true
                 ));
             }
@@ -1045,7 +1156,6 @@
             receiveDamage(amount, knockbackX, knockbackY, attacker, isHeavy = false) {
                 if (this.hp <= 0) return;
 
-                // Verificar si está bloqueando hacia el atacante
                 const isFacingAttacker = (attacker.x - this.x) * this.facing >= -20;
                 if (this.state === 'BLOCK' && isFacingAttacker) {
                     const reduced = Math.round(amount * 0.22);
@@ -1066,7 +1176,6 @@
                 this.vy = knockbackY;
                 if (knockbackY < 0) this.grounded = false;
 
-                // Contador de combo del atacante
                 attacker.hitCount++;
                 attacker.hitDisplayTimer = 1.6;
 
@@ -1125,7 +1234,6 @@
                 const dist = Math.abs(opponent.x - this.x);
                 const incomingProj = game.projectiles.find(p => p.active && p.owner !== this && Math.abs(p.x - this.x) < 230);
 
-                // Reacción defensiva ante proyectiles
                 if (incomingProj && this.difficulty !== 'easy') {
                     if (incomingProj.isUltimate && this.ki >= 100) {
                         out.ultimate = true;
@@ -1190,10 +1298,9 @@
             }
 
             /**
-             * RENDERIZADO DETALLADO EN CANVAS DE MAJIN BUU Y BILLS
+             * RENDERIZADO PERSONALIZADO DE CADA UNO DE LOS 8 LUCHADORES
              */
             draw(ctx) {
-                // Dibujar estelas de teletransporte
                 this.afterimages.forEach(img => {
                     ctx.save();
                     ctx.globalAlpha = img.alpha * 0.45;
@@ -1213,7 +1320,7 @@
                 ctx.ellipse(0, 4, this.width * 0.55, 11, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Aura de Ki cuando carga o tiene 100% Ki
+                // Aura de Ki / Energía
                 if (this.state === 'CHARGE' || this.ki >= 100 || this.state === 'ULTIMATE') {
                     const pulse = Math.sin(this.animTime * 22) * 8;
                     const grad = ctx.createRadialGradient(0, -this.height * 0.5, 10, 0, -this.height * 0.5, this.width * 1.15 + pulse);
@@ -1228,18 +1335,22 @@
 
                 ctx.scale(this.facing, 1);
 
-                // Parpadeo rojo al recibir daño
                 if (this.state === 'HURT' && Math.floor(this.animTime * 30) % 2 === 0) {
                     ctx.filter = 'brightness(1.8) sepia(1) hue-rotate(-50deg) saturate(5)';
                 }
 
-                if (this.id === 'buu') {
-                    this.drawMajinBuu(ctx);
-                } else {
-                    this.drawBeerus(ctx);
+                switch (this.id) {
+                    case 'kidbuu': this.drawKidBuu(ctx); break;
+                    case 'beerus': this.drawBeerus(ctx); break;
+                    case 'lucario': this.drawLucario(ctx); break;
+                    case 'voldemort': this.drawVoldemort(ctx); break;
+                    case 'creeper': this.drawCreeper(ctx); break;
+                    case 'harry': this.drawHarry(ctx); break;
+                    case 'snake': this.drawSnake(ctx); break;
+                    case 'rillaboom': this.drawRillaboom(ctx); break;
                 }
 
-                // Escudo de energía si está bloqueando
+                // Escudo de energía al bloquear
                 if (this.state === 'BLOCK') {
                     ctx.strokeStyle = '#38bdf8';
                     ctx.lineWidth = 4;
@@ -1253,112 +1364,103 @@
                 ctx.restore();
             }
 
-            drawMajinBuu(ctx) {
-                const bob = this.grounded ? Math.sin(this.animTime * 8) * 3 : 0;
+            // 1. KID BUU (FORMA FINAL - Ágil, musculoso, pantalones blancos bombachos, antena larga)
+            drawKidBuu(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 11) * 3 : 0;
 
-                // Capa morada ondeante
-                ctx.fillStyle = '#7e22ce';
+                // Botas marrones oscuras con suela amarilla
+                ctx.fillStyle = '#451a03';
                 ctx.beginPath();
-                ctx.moveTo(-14, -84 + bob);
-                ctx.quadraticCurveTo(-48 - Math.sin(this.animTime * 10) * 8, -45, -38, -14);
-                ctx.lineTo(-10, -25);
-                ctx.closePath();
+                ctx.roundRect(-18, -16, 15, 16, 5);
+                ctx.roundRect(6, -16, 17, 16, 5);
                 ctx.fill();
-
-                // Botas amarillas con punta roja
                 ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.roundRect(-24, -18, 22, 18, 6);
-                ctx.roundRect(6, -18, 24, 18, 6);
-                ctx.fill();
+                ctx.fillRect(-18, -18, 15, 4);
+                ctx.fillRect(6, -18, 17, 4);
 
                 // Pantalones blancos bombachos
                 ctx.fillStyle = '#f8fafc';
                 ctx.beginPath();
-                ctx.ellipse(-12, -32, 18, 17, 0, 0, Math.PI * 2);
-                ctx.ellipse(14, -32, 18, 17, 0, 0, Math.PI * 2);
+                ctx.ellipse(-10, -32, 15, 16, 0, 0, Math.PI * 2);
+                ctx.ellipse(12, -32, 15, 16, 0, 0, Math.PI * 2);
                 ctx.fill();
 
                 // Cinturón negro con hebilla dorada "M"
                 ctx.fillStyle = '#0f172a';
-                ctx.fillRect(-28, -48 + bob, 56, 10);
+                ctx.fillRect(-20, -48 + bob, 40, 8);
                 ctx.fillStyle = '#fbbf24';
                 ctx.beginPath();
-                ctx.arc(4, -43 + bob, 8, 0, Math.PI * 2);
+                ctx.arc(4, -44 + bob, 6.5, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Torso rosado grande y musculoso/robusto
+                // Torso atlético y definido rosa intenso (sin chaleco)
                 ctx.fillStyle = '#f472b6';
                 ctx.beginPath();
-                ctx.ellipse(0, -68 + bob, 34, 28, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Chaleco negro con bordes dorados
-                ctx.fillStyle = '#1e293b';
-                ctx.beginPath();
-                ctx.moveTo(-26, -88 + bob);
-                ctx.lineTo(-12, -88 + bob);
-                ctx.lineTo(-16, -50 + bob);
-                ctx.lineTo(-30, -54 + bob);
+                ctx.moveTo(-21, -80 + bob);
+                ctx.lineTo(21, -80 + bob);
+                ctx.lineTo(15, -48 + bob);
+                ctx.lineTo(-15, -48 + bob);
                 ctx.closePath();
                 ctx.fill();
 
+                // Detalles pectorales
+                ctx.strokeStyle = '#db2777';
+                ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(14, -88 + bob);
-                ctx.lineTo(28, -88 + bob);
-                ctx.lineTo(26, -54 + bob);
-                ctx.lineTo(14, -50 + bob);
-                ctx.closePath();
-                ctx.fill();
+                ctx.moveTo(0, -76 + bob);
+                ctx.lineTo(0, -64 + bob);
+                ctx.stroke();
 
-                // Cabeza rosada y antena característica
+                // Cabeza rosada de Kid Buu
                 ctx.fillStyle = '#f472b6';
                 ctx.beginPath();
-                ctx.arc(2, -100 + bob, 20, 0, Math.PI * 2);
+                ctx.arc(2, -93 + bob, 16, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Antena curva de Buu
+                // Antena larga y afilada hacia atrás
                 ctx.strokeStyle = '#f472b6';
-                ctx.lineWidth = 9;
+                ctx.lineWidth = 7.5;
                 ctx.lineCap = 'round';
                 ctx.beginPath();
-                ctx.moveTo(0, -116 + bob);
-                ctx.quadraticCurveTo(-18, -138 + bob, -30, -124 + bob + Math.sin(this.animTime * 9) * 4);
+                ctx.moveTo(-2, -106 + bob);
+                ctx.quadraticCurveTo(-24, -126 + bob, -38, -102 + bob + Math.sin(this.animTime * 12) * 5);
                 ctx.stroke();
 
-                // Ojos cerrados felices / furiosos y sonrisa
-                ctx.strokeStyle = '#1e1b4b';
-                ctx.lineWidth = 2.5;
+                // Ojos rojos frenéticos con contorno negro
+                ctx.fillStyle = '#0f172a';
                 ctx.beginPath();
-                ctx.moveTo(6, -103 + bob);
-                ctx.lineTo(16, -100 + bob);
-                ctx.stroke();
-
-                ctx.fillStyle = '#be185d';
+                ctx.ellipse(10, -94 + bob, 5, 3.5, -0.25, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ef4444';
                 ctx.beginPath();
-                ctx.arc(10, -91 + bob, 6, 0, Math.PI);
+                ctx.arc(11, -94 + bob, 2, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Brazo derecho atacante con guante amarillo
+                // Sonrisa salvaje
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(10, -85 + bob, 5, 0, Math.PI);
+                ctx.fill();
+
+                // Brazo derecho con brazalete negro/dorado
                 const punchExt = this.state === 'ATTACK' ? 38 : (this.state === 'BLAST' ? 28 : 0);
                 ctx.strokeStyle = '#f472b6';
-                ctx.lineWidth = 14;
+                ctx.lineWidth = 11;
                 ctx.beginPath();
-                ctx.moveTo(16, -76 + bob);
-                ctx.lineTo(28 + punchExt, -66 + bob);
+                ctx.moveTo(14, -74 + bob);
+                ctx.lineTo(28 + punchExt, -64 + bob);
                 ctx.stroke();
 
-                // Guante amarillo
-                ctx.fillStyle = '#facc15';
+                ctx.fillStyle = '#0f172a';
                 ctx.beginPath();
-                ctx.arc(32 + punchExt, -66 + bob, 11, 0, Math.PI * 2);
+                ctx.arc(25 + punchExt, -64 + bob, 6.5, 0, Math.PI * 2);
                 ctx.fill();
             }
 
+            // 2. BILLS (BEERUS)
             drawBeerus(ctx) {
                 const bob = this.grounded ? Math.sin(this.animTime * 10) * 2.5 : 0;
 
-                // Cola morada larga y ágil
                 ctx.strokeStyle = '#9333ea';
                 ctx.lineWidth = 7;
                 ctx.lineCap = 'round';
@@ -1367,7 +1469,6 @@
                 ctx.quadraticCurveTo(-48, -60, -56, -30 + Math.sin(this.animTime * 9) * 10);
                 ctx.stroke();
 
-                // Piernas y botas egipcias oscuras con borde dorado
                 ctx.fillStyle = '#1e1b4b';
                 ctx.fillRect(-16, -46, 11, 46);
                 ctx.fillRect(6, -46, 11, 46);
@@ -1375,13 +1476,11 @@
                 ctx.fillRect(-17, -18, 13, 4);
                 ctx.fillRect(5, -18, 13, 4);
 
-                // Pantalón azul real
                 ctx.fillStyle = '#1d4ed8';
                 ctx.beginPath();
                 ctx.roundRect(-20, -62 + bob, 40, 24, 6);
                 ctx.fill();
 
-                // Cinturón naranja con rombo blanco
                 ctx.fillStyle = '#f97316';
                 ctx.fillRect(-21, -64 + bob, 42, 7);
                 ctx.fillStyle = '#ffffff';
@@ -1393,7 +1492,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Torso esbelto morado
                 ctx.fillStyle = '#9333ea';
                 ctx.beginPath();
                 ctx.moveTo(-18, -96 + bob);
@@ -1403,34 +1501,25 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Collar egipcio dorado y azul
                 ctx.fillStyle = '#facc15';
                 ctx.beginPath();
                 ctx.ellipse(0, -94 + bob, 22, 8, 0, 0, Math.PI);
                 ctx.fill();
-                ctx.strokeStyle = '#2563eb';
-                ctx.lineWidth = 2.5;
-                ctx.stroke();
 
-                // Cabeza felina esfinge
                 ctx.fillStyle = '#9333ea';
                 ctx.beginPath();
                 ctx.ellipse(2, -109 + bob, 14, 13, 0, 0, Math.PI * 2);
                 ctx.fill();
-
-                // Hocico alargado
                 ctx.beginPath();
                 ctx.ellipse(14, -107 + bob, 9, 6, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Orejas largas puntiagudas
                 ctx.beginPath();
                 ctx.moveTo(-6, -118 + bob);
                 ctx.lineTo(-14, -148 + bob);
                 ctx.lineTo(2, -120 + bob);
                 ctx.closePath();
                 ctx.fill();
-
                 ctx.beginPath();
                 ctx.moveTo(4, -118 + bob);
                 ctx.lineTo(8, -146 + bob);
@@ -1438,13 +1527,11 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Ojos amarillos penetrantes de Dios de la Destrucción
                 ctx.fillStyle = '#fef08a';
                 ctx.beginPath();
                 ctx.ellipse(10, -111 + bob, 4.5, 2.5, -0.2, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Brazo derecho con brazalete dorado
                 const punchExt = this.state === 'ATTACK' ? 42 : (this.state === 'BLAST' ? 30 : 0);
                 ctx.strokeStyle = '#9333ea';
                 ctx.lineWidth = 9;
@@ -1453,25 +1540,426 @@
                 ctx.lineTo(28 + punchExt, -78 + bob);
                 ctx.stroke();
 
-                // Brazalete dorado
                 ctx.fillStyle = '#facc15';
                 ctx.beginPath();
                 ctx.arc(26 + punchExt, -78 + bob, 6, 0, Math.PI * 2);
                 ctx.fill();
             }
+
+            // 3. LUCARIO
+            drawLucario(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 9) * 3 : 0;
+
+                // Cola azul
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.moveTo(-12, -45 + bob);
+                ctx.quadraticCurveTo(-40, -52, -44, -36);
+                ctx.lineTo(-12, -36 + bob);
+                ctx.fill();
+
+                // Piernas azul oscuro tipo pantalón corto
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-14, -24, 10, 24);
+                ctx.fillRect(6, -24, 10, 24);
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.ellipse(-9, -36, 12, 16, 0, 0, Math.PI * 2);
+                ctx.ellipse(11, -36, 12, 16, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Torso crema con púa metálica en el pecho
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.moveTo(-16, -86 + bob);
+                ctx.lineTo(16, -86 + bob);
+                ctx.lineTo(13, -48 + bob);
+                ctx.lineTo(-13, -48 + bob);
+                ctx.closePath();
+                ctx.fill();
+
+                // Púa en el pecho
+                ctx.fillStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.moveTo(14, -74 + bob);
+                ctx.lineTo(24, -70 + bob);
+                ctx.lineTo(14, -66 + bob);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cabeza azul chacal con sensores negros atrás y orejas puntiagudas
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.arc(2, -100 + bob, 15, 0, Math.PI * 2);
+                ctx.fill();
+                // Hocico
+                ctx.beginPath();
+                ctx.ellipse(15, -97 + bob, 9, 5.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Orejas altas
+                ctx.beginPath();
+                ctx.moveTo(-2, -112 + bob);
+                ctx.lineTo(-6, -138 + bob);
+                ctx.lineTo(5, -112 + bob);
+                ctx.closePath();
+                ctx.fill();
+
+                // Sensores de aura negros
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.ellipse(-16, -96 + bob, 12, 4.5, -0.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ojo rojo
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.ellipse(9, -102 + bob, 4, 2.5, -0.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Brazo azul con púa en el dorso de la mano
+                const punchExt = this.state === 'ATTACK' ? 38 : (this.state === 'BLAST' ? 28 : 0);
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 9;
+                ctx.beginPath();
+                ctx.moveTo(12, -80 + bob);
+                ctx.lineTo(26 + punchExt, -70 + bob);
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(28 + punchExt, -70 + bob, 6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 4. LORD VOLDEMORT
+            drawVoldemort(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 6) * 2 : 0;
+
+                // Túnica negra larga ondeante
+                ctx.fillStyle = '#090d16';
+                ctx.beginPath();
+                ctx.moveTo(-18, -94 + bob);
+                ctx.lineTo(18, -94 + bob);
+                ctx.lineTo(28 + Math.sin(this.animTime * 7) * 5, 0);
+                ctx.lineTo(-30 - Math.sin(this.animTime * 7) * 5, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cuello alto de túnica verde oscuro
+                ctx.strokeStyle = '#14532d';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // Cabeza pálida y calva
+                ctx.fillStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.ellipse(2, -108 + bob, 14, 16, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ojos rojos serpentinos (sin nariz)
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.ellipse(8, -110 + bob, 3.5, 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Rendijas nasales
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(12, -105 + bob);
+                ctx.lineTo(14, -103 + bob);
+                ctx.stroke();
+
+                // Brazo y Varita de Saúco con chispa verde
+                const punchExt = this.state === 'ATTACK' ? 30 : (this.state === 'BLAST' ? 24 : 0);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(10, -84 + bob);
+                ctx.lineTo(25 + punchExt, -78 + bob);
+                ctx.stroke();
+
+                // Varita
+                ctx.strokeStyle = '#d6d3d1';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(25 + punchExt, -78 + bob);
+                ctx.lineTo(54 + punchExt, -84 + bob);
+                ctx.stroke();
+
+                // Brillo verde en la punta de la varita
+                ctx.fillStyle = '#22c55e';
+                ctx.beginPath();
+                ctx.arc(55 + punchExt, -84 + bob, 5 + Math.sin(this.animTime * 18) * 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 5. CREEPER (Minecraft estilo 2D)
+            drawCreeper(ctx) {
+                const walk = this.state === 'RUN' ? Math.sin(this.animTime * 16) * 6 : 0;
+
+                // 4 Patas pixeladas verdes
+                ctx.fillStyle = '#15803d';
+                ctx.fillRect(-22 - walk, -26, 16, 26);
+                ctx.fillRect(6 + walk, -26, 16, 26);
+                ctx.fillStyle = '#166534';
+                ctx.fillRect(-16 + walk, -24, 14, 24);
+                ctx.fillRect(10 - walk, -24, 14, 24);
+
+                // Tronco rectangular verde Creeper
+                ctx.fillStyle = '#22c55e';
+                ctx.fillRect(-18, -76, 36, 52);
+                ctx.strokeStyle = '#14532d';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(-18, -76, 36, 52);
+
+                // Manchas pixeladas
+                ctx.fillStyle = '#4ade80';
+                ctx.fillRect(-12, -68, 10, 10);
+                ctx.fillRect(4, -52, 10, 12);
+                ctx.fillStyle = '#16a34a';
+                ctx.fillRect(-10, -44, 12, 10);
+
+                // Cabeza cúbica
+                const shakeX = (this.state === 'CHARGE' || this.state === 'ULTIMATE') ? (Math.random() - 0.5) * 6 : 0;
+                ctx.fillStyle = (this.state === 'ULTIMATE' && Math.floor(this.animTime * 20) % 2 === 0) ? '#ffffff' : '#22c55e';
+                ctx.fillRect(-20 + shakeX, -112, 40, 36);
+                ctx.strokeRect(-20 + shakeX, -112, 40, 36);
+
+                // Cara icónica del Creeper
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(-6 + shakeX, -103, 8, 8);
+                ctx.fillRect(8 + shakeX, -103, 8, 8);
+                ctx.fillRect(1 + shakeX, -95, 8, 10);
+                ctx.fillRect(-3 + shakeX, -91, 16, 8);
+                ctx.fillRect(-3 + shakeX, -85, 4, 6);
+                ctx.fillRect(9 + shakeX, -85, 4, 6);
+            }
+
+            // 6. HARRY POTTER
+            drawHarry(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 8) * 2.5 : 0;
+
+                // Zapatos y pantalones grises
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(-12, -44, 9, 44);
+                ctx.fillRect(4, -44, 9, 44);
+
+                // Túnica de Gryffindor (negra con interior rojo/dorado)
+                ctx.fillStyle = '#1e293b';
+                ctx.beginPath();
+                ctx.moveTo(-16, -86 + bob);
+                ctx.lineTo(16, -86 + bob);
+                ctx.lineTo(22, -24);
+                ctx.lineTo(-22, -24);
+                ctx.closePath();
+                ctx.fill();
+
+                // Bufanda roja y dorada de Gryffindor
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(-15, -88 + bob, 30, 8);
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(-10, -88 + bob, 5, 8);
+                ctx.fillRect(4, -88 + bob, 5, 8);
+                // Extremo de la bufanda ondeando
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(-22, -84 + bob, 8, 22);
+
+                // Cabeza
+                ctx.fillStyle = '#fed7aa';
+                ctx.beginPath();
+                ctx.arc(2, -102 + bob, 14, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Pelo negro despeinado
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(0, -106 + bob, 15, Math.PI, Math.PI * 2.1);
+                ctx.fill();
+
+                // Gafas redondas
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(9, -102 + bob, 4.5, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Cicatriz de rayo
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(8, -112 + bob);
+                ctx.lineTo(6, -109 + bob);
+                ctx.lineTo(9, -107 + bob);
+                ctx.stroke();
+
+                // Brazo y Varita con luz roja/dorada
+                const punchExt = this.state === 'ATTACK' ? 30 : (this.state === 'BLAST' ? 24 : 0);
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.moveTo(10, -80 + bob);
+                ctx.lineTo(24 + punchExt, -74 + bob);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#92400e';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(24 + punchExt, -74 + bob);
+                ctx.lineTo(50 + punchExt, -80 + bob);
+                ctx.stroke();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(51 + punchExt, -80 + bob, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 7. UNA SERPIENTE (Cobra / Basilisco Gigante)
+            drawSnake(ctx) {
+                const slither = Math.sin(this.animTime * 10) * 6;
+                const strikeExt = this.state === 'ATTACK' ? 36 : (this.state === 'BLAST' ? 22 : 0);
+
+                // Cuerpo enrollado en espiral verde esmeralda y dorado
+                ctx.strokeStyle = '#059669';
+                ctx.lineWidth = 20;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-36, -10);
+                ctx.quadraticCurveTo(0, -8, 28, -14);
+                ctx.quadraticCurveTo(-24, -28 + slither * 0.4, -18, -46);
+                ctx.quadraticCurveTo(18, -56 - slither * 0.5, 10 + strikeExt, -82);
+                ctx.stroke();
+
+                // Vientre amarillo con escamas
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(-14, -46);
+                ctx.quadraticCurveTo(14, -56 - slither * 0.5, 10 + strikeExt, -80);
+                ctx.stroke();
+
+                // Capucha de cobra
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.ellipse(4 + strikeExt, -82, 16, 20, 0.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Cabeza de serpiente
+                ctx.fillStyle = '#047857';
+                ctx.beginPath();
+                ctx.ellipse(16 + strikeExt, -88, 17, 11, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ojo amarillo reptiliano
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(18 + strikeExt, -91, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Colmillos blancos y lengua bífida roja
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.moveTo(26 + strikeExt, -84);
+                ctx.lineTo(28 + strikeExt, -76);
+                ctx.lineTo(31 + strikeExt, -84);
+                ctx.fill();
+
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(32 + strikeExt, -85);
+                ctx.lineTo(44 + strikeExt + Math.sin(this.animTime * 25) * 4, -84);
+                ctx.stroke();
+            }
+
+            // 8. RILLABOOM (Gorila Pokémon con tambor de tronco y baquetas)
+            drawRillaboom(ctx) {
+                const bob = this.grounded ? Math.sin(this.animTime * 8) * 3 : 0;
+
+                // Tambor de tronco gigante delante de él
+                ctx.fillStyle = '#78350f';
+                ctx.beginPath();
+                ctx.roundRect(14, -46, 30, 46, 6);
+                ctx.fill();
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.ellipse(29, -46, 15, 5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Piernas robustas marrones
+                ctx.fillStyle = '#5c4033';
+                ctx.fillRect(-24, -34, 16, 34);
+                ctx.fillRect(-2, -34, 16, 34);
+
+                // Torso musculoso marrón oscuro con pecho verde claro
+                ctx.fillStyle = '#4a3222';
+                ctx.beginPath();
+                ctx.ellipse(-6, -66 + bob, 30, 32, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#86efac';
+                ctx.beginPath();
+                ctx.ellipse(4, -64 + bob, 18, 22, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Melena frondosa de hojas verdes gigantes
+                ctx.fillStyle = '#16a34a';
+                ctx.beginPath();
+                ctx.arc(-16, -98 + bob, 24, 0, Math.PI * 2);
+                ctx.arc(-28, -76 + bob, 20, 0, Math.PI * 2);
+                ctx.arc(0, -110 + bob, 20, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Cabeza de gorila
+                ctx.fillStyle = '#5c4033';
+                ctx.beginPath();
+                ctx.arc(4, -96 + bob, 17, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Hocico marrón claro y ojos fieros
+                ctx.fillStyle = '#a16207';
+                ctx.beginPath();
+                ctx.ellipse(12, -92 + bob, 10, 8, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(10, -100 + bob, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Brazo derecho y Baqueta de madera
+                const punchExt = this.state === 'ATTACK' ? 36 : (this.state === 'BLAST' ? 24 : 0);
+                ctx.strokeStyle = '#4a3222';
+                ctx.lineWidth = 14;
+                ctx.beginPath();
+                ctx.moveTo(6, -74 + bob);
+                ctx.lineTo(24 + punchExt, -62 + bob);
+                ctx.stroke();
+
+                // Baqueta
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.moveTo(24 + punchExt, -62 + bob);
+                ctx.lineTo(44 + punchExt, -78 + bob);
+                ctx.stroke();
+            }
         }
 
         /**
          * ============================================================================
-         * GESTOR PRINCIPAL DEL JUEGO (ARENA, CHOQUE DE PODERES, BUCLE)
+         * GESTOR PRINCIPAL DEL JUEGO
          * ============================================================================
          */
         class GameManager {
             constructor() {
-                this.state = 'MENU'; // MENU, INTRO, FIGHTING, GAMEOVER
-                this.mode = '1P'; // '1P' | '2P'
-                this.p1Choice = 'buu'; // 'buu' | 'beerus'
-                this.difficulty = 'normal'; // 'easy' | 'normal' | 'god'
+                this.state = 'MENU';
+                this.mode = '1P';
+                this.p1Choice = 'kidbuu';
+                this.p2Choice = 'beerus';
+                this.difficulty = 'normal';
                 this.touchUIEnabled = true;
                 this.portraitDismissed = false;
 
@@ -1485,9 +1973,8 @@
                 this.timerAccum = 0;
                 this.screenShake = 0;
 
-                // Choque de Poderes (Beam Struggle)
                 this.clashActive = false;
-                this.clashBalance = 50; // 0 = gana P2, 100 = gana P1
+                this.clashBalance = 50;
                 this.clashTimer = 0;
 
                 this.resize();
@@ -1534,11 +2021,10 @@
                 sound.init();
                 sound.startBGM();
 
-                const p2Choice = this.p1Choice === 'buu' ? 'beerus' : 'buu';
                 const isCPU = this.mode === '1P';
 
                 this.p1 = new Fighter(this.p1Choice, true, false, this.difficulty);
-                this.p2 = new Fighter(p2Choice, false, isCPU, this.difficulty);
+                this.p2 = new Fighter(this.p2Choice, false, isCPU, this.difficulty);
 
                 const groundY = this.getGroundY();
                 this.p1.reset(canvas.width * 0.24);
@@ -1553,14 +2039,16 @@
                 this.timerAccum = 0;
                 this.clashActive = false;
 
-                // Actualizar etiquetas HUD
+                // Actualizar HUD con iconos y nombres de los luchadores seleccionados
                 document.getElementById('p1NameHUD').textContent = this.p1.name;
-                document.getElementById('p1Avatar').innerHTML = `<span class="font-anime text-xl sm:text-2xl text-white">${this.p1.id === 'buu' ? 'BUU' : 'BILLS'}</span>`;
-                document.getElementById('p1Avatar').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p1.id === 'buu' ? 'border-pink-300 bg-pink-600' : 'border-purple-300 bg-purple-700'} flex items-center justify-center shadow-lg shrink-0`;
+                document.getElementById('p1NameHUD').className = `font-anime text-lg sm:text-2xl tracking-wider ${this.p1.cfg.textClass} text-stroke-sm`;
+                document.getElementById('p1Avatar').innerHTML = `<span class="text-2xl sm:text-3xl">${this.p1.cfg.icon}</span>`;
+                document.getElementById('p1Avatar').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p1.cfg.borderClass} ${this.p1.cfg.badgeBg} flex items-center justify-center shadow-lg overflow-hidden shrink-0`;
 
                 document.getElementById('p2NameHUD').textContent = isCPU ? `${this.p2.name} (CPU)` : `${this.p2.name} (J2)`;
-                document.getElementById('p2Avatar').innerHTML = `<span class="font-anime text-xl sm:text-2xl text-white">${this.p2.id === 'buu' ? 'BUU' : 'BILLS'}</span>`;
-                document.getElementById('p2Avatar').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p2.id === 'buu' ? 'border-pink-300 bg-pink-600' : 'border-purple-300 bg-purple-700'} flex items-center justify-center shadow-lg shrink-0`;
+                document.getElementById('p2NameHUD').className = `font-anime text-lg sm:text-2xl tracking-wider ${this.p2.cfg.textClass} text-stroke-sm`;
+                document.getElementById('p2Avatar').innerHTML = `<span class="text-2xl sm:text-3xl">${this.p2.cfg.icon}</span>`;
+                document.getElementById('p2Avatar').className = `w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 ${this.p2.cfg.borderClass} ${this.p2.cfg.badgeBg} flex items-center justify-center shadow-lg overflow-hidden shrink-0`;
 
                 document.getElementById('mainMenu').classList.add('hidden');
                 document.getElementById('gameOverModal').classList.add('hidden');
@@ -1568,11 +2056,10 @@
                 document.getElementById('btnPauseMenu').classList.remove('hidden');
                 document.getElementById('btnToggleTouchUI').classList.remove('hidden');
 
-                // Mostrar controles táctiles optimizados para tablet por defecto
                 this.syncTouchControlsVisibility();
 
                 this.state = 'INTRO';
-                this.showBanner('¡PREPARADOS!', '', 1000, () => {
+                this.showBanner('¡PREPARADOS!', `${this.p1.name} VS ${this.p2.name}`, 1100, () => {
                     this.state = 'FIGHTING';
                     this.showBanner('¡A PELEAR!', '', 850);
                 });
@@ -1627,14 +2114,13 @@
                 this.clashBalance = 50;
                 this.clashTimer = 4.5;
                 this.screenShake = 20;
-                this.showBanner('¡CHOQUE DE PODERES!', '¡PULSA GOLPE O KI RÁPIDAMENTE PARA GANAR!', 0);
+                this.showBanner('¡CHOQUE DE PODERES!', '¡PULSA GOLPE O PODER RÁPIDAMENTE PARA GANAR!', 0);
             }
 
             updateBeamClash(dt) {
                 this.clashTimer -= dt;
                 this.screenShake = 12;
 
-                // Si P2 es CPU, empuja según la dificultad
                 if (this.p2.isCPU) {
                     const cpuPush = this.difficulty === 'easy' ? 14 : (this.difficulty === 'normal' ? 23 : 33);
                     this.clashBalance -= cpuPush * dt;
@@ -1659,7 +2145,6 @@
                     this.screenShake = Math.max(0, this.screenShake - dt * 45);
                 }
 
-                // Actualizar partículas y textos flotantes siempre
                 this.particles.forEach(p => p.update(dt));
                 this.particles = this.particles.filter(p => p.life > 0);
                 this.floatingTexts.forEach(t => t.update(dt));
@@ -1676,7 +2161,6 @@
                 }
 
                 if (this.state === 'FIGHTING') {
-                    // Temporizador de ronda
                     this.timerAccum += dt;
                     if (this.timerAccum >= 1) {
                         this.timerAccum -= 1;
@@ -1691,13 +2175,11 @@
                     this.p1.update(dt, this.p2, groundY, canvas.width);
                     this.p2.update(dt, this.p1, groundY, canvas.width);
 
-                    // Actualizar proyectiles y colisiones entre sí y contra jugadores
                     for (let i = 0; i < this.projectiles.length; i++) {
                         const p = this.projectiles[i];
                         if (!p.active) continue;
                         p.update(dt, canvas.width);
 
-                        // Colisión proyectil vs proyectil
                         for (let j = i + 1; j < this.projectiles.length; j++) {
                             const p2 = this.projectiles[j];
                             if (!p2.active || p.owner === p2.owner) continue;
@@ -1725,7 +2207,6 @@
 
                         if (!p.active) continue;
 
-                        // Colisión proyectil vs oponente
                         const target = p.owner === this.p1 ? this.p2 : this.p1;
                         const dx = Math.abs(p.x - target.x);
                         const dy = Math.abs(p.y - (target.y - target.height * 0.5));
@@ -1737,7 +2218,6 @@
                     }
                     this.projectiles = this.projectiles.filter(p => p.active);
 
-                    // Verificar K.O.
                     if (this.p1.hp <= 0 || this.p2.hp <= 0) {
                         this.finishMatch(this.p1.hp > 0 ? this.p1 : this.p2);
                     }
@@ -1761,12 +2241,11 @@
                 p2HpEl.className = `h-full rounded-full transition-all duration-100 ${p2Pct < 25 ? 'bg-red-500' : 'bg-gradient-to-l from-emerald-500 via-lime-400 to-yellow-300'}`;
 
                 document.getElementById('p1KiBar').style.width = `${this.p1.ki}%`;
-                document.getElementById('p1KiLabel').textContent = this.p1.ki >= 100 ? '🔥 ¡KI AL MÁXIMO! (DEFINITIVO)' : `KI: ${Math.floor(this.p1.ki)}%`;
+                document.getElementById('p1KiLabel').textContent = this.p1.ki >= 100 ? '🔥 ¡PODER AL MÁXIMO! (DEFINITIVO)' : `KI: ${Math.floor(this.p1.ki)}%`;
 
                 document.getElementById('p2KiBar').style.width = `${this.p2.ki}%`;
-                document.getElementById('p2KiLabel').textContent = this.p2.ki >= 100 ? '🔥 ¡KI AL MÁXIMO!' : `KI: ${Math.floor(this.p2.ki)}%`;
+                document.getElementById('p2KiLabel').textContent = this.p2.ki >= 100 ? '🔥 ¡PODER AL MÁXIMO!' : `KI: ${Math.floor(this.p2.ki)}%`;
 
-                // Iluminar botón DEFINITIVO en tablet cuando el Ki llega al 100%
                 const btnUlt1 = document.getElementById('btnUltTouchP1');
                 const btnUltSplit1 = document.getElementById('btnUltSplitP1');
                 const btnUltSplit2 = document.getElementById('btnUltSplitP2');
@@ -1785,7 +2264,6 @@
                     btnUltSplit2.classList.remove('ult-ready');
                 }
 
-                // Contadores de combo
                 const c1 = document.getElementById('p1ComboText');
                 if (this.p1.hitCount >= 2) {
                     c1.textContent = `${this.p1.hitCount} HITS!`;
@@ -1819,26 +2297,17 @@
                     const quote = document.getElementById('winnerQuote');
 
                     title.textContent = `¡${winner.name} GANA!`;
-                    if (winner.id === 'buu') {
-                        title.className = 'font-anime text-4xl sm:text-6xl text-pink-400 text-stroke mb-2';
-                        quote.textContent = '“¡Buu gana! ¡Ahora Buu se comerá todos los pudines y chocolates del universo!”';
-                    } else {
-                        title.className = 'font-anime text-4xl sm:text-6xl text-purple-400 text-stroke mb-2';
-                        quote.textContent = '“Antes de la creación viene la destrucción... ¡y más te vale no volver a quitarme mi pudín!”';
-                    }
+                    title.className = `font-anime text-4xl sm:text-6xl ${winner.cfg.textClass} text-stroke mb-2`;
+                    quote.textContent = winner.cfg.quote;
                     modal.classList.remove('hidden');
                 });
             }
 
-            /**
-             * DIBUJADO DEL ESCENARIO (PLANETA SUPREMO DE LOS KAIOSHIN)
-             */
             drawArena(ctx) {
                 const w = canvas.width;
                 const h = canvas.height;
                 const groundY = this.getGroundY();
 
-                // Cielo cósmico púrpura/rosado estilo Planeta Supremo
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
                 skyGrad.addColorStop(0, '#120726');
                 skyGrad.addColorStop(0.45, '#3b145e');
@@ -1847,7 +2316,6 @@
                 ctx.fillStyle = skyGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                // Planetas lejanos y estrellas
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
                 for (let i = 0; i < 32; i++) {
                     const sx = (i * 197) % w;
@@ -1855,7 +2323,6 @@
                     ctx.fillRect(sx, sy, 2, 2);
                 }
 
-                // Gran planeta lejano con anillo
                 ctx.save();
                 ctx.translate(w * 0.75, h * 0.24);
                 const planetGrad = ctx.createRadialGradient(-15, -15, 8, 0, 0, 58);
@@ -1873,7 +2340,6 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Montañas flotantes características del Planeta Supremo
                 ctx.fillStyle = '#4c1d95';
                 ctx.beginPath();
                 ctx.moveTo(0, groundY);
@@ -1887,7 +2353,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Césped esmeralda del Planeta Supremo
                 const grassGrad = ctx.createLinearGradient(0, groundY, 0, h);
                 grassGrad.addColorStop(0, '#34d399');
                 grassGrad.addColorStop(0.22, '#059669');
@@ -1896,7 +2361,6 @@
                 ctx.fillStyle = grassGrad;
                 ctx.fillRect(0, groundY, w, h - groundY);
 
-                // Línea de brillo en el borde del suelo
                 ctx.fillStyle = '#a7f3d0';
                 ctx.fillRect(0, groundY, w, 4);
             }
@@ -1907,7 +2371,6 @@
                 const clashX = canvas.width * (0.2 + (this.clashBalance / 100) * 0.6);
 
                 ctx.save();
-                // Haz P1
                 ctx.strokeStyle = this.p1.kiColor;
                 ctx.lineWidth = 34;
                 ctx.beginPath();
@@ -1915,7 +2378,6 @@
                 ctx.lineTo(clashX, y);
                 ctx.stroke();
 
-                // Haz P2
                 ctx.strokeStyle = this.p2.kiColor;
                 ctx.lineWidth = 34;
                 ctx.beginPath();
@@ -1923,7 +2385,6 @@
                 ctx.lineTo(clashX, y);
                 ctx.stroke();
 
-                // Núcleo blanco central
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 14;
                 ctx.beginPath();
@@ -1931,7 +2392,6 @@
                 ctx.lineTo(this.p2.x - 30, y);
                 ctx.stroke();
 
-                // Esfera de colisión central
                 const r = 45 + Math.sin(performance.now() * 0.04) * 12;
                 ctx.shadowBlur = 40;
                 ctx.shadowColor = '#facc15';
@@ -1968,13 +2428,12 @@
 
         /**
          * ============================================================================
-         * CONTROLES DE TECLADO, TÁCTILES E INTERFAZ DE MENÚ
+         * CONTROLES DE TECLADO, TÁCTILES E INTERFAZ DE MENÚ DE SELECCIÓN
          * ============================================================================
          */
         const keys = {};
         const keysJustPressed = {};
 
-        // Estado independiente multitouch para Jugador 1 y Jugador 2
         const touchState = {
             p1: { left: false, right: false, up: false, block: false, charge: false },
             p1Just: { attack: false, blast: false, ultimate: false, dash: false },
@@ -1982,7 +2441,6 @@
             p2Just: { attack: false, blast: false, ultimate: false, dash: false }
         };
 
-        // Activar audio automáticamente en el primer toque en pantalla (requisito iOS/Android)
         window.addEventListener('touchstart', () => sound.init(), { once: true, passive: true });
         window.addEventListener('mousedown', () => sound.init(), { once: true });
 
@@ -1992,7 +2450,6 @@
             }
             keys[e.code] = true;
 
-            // Conteo de pulsaciones durante Choque de Poderes (Beam Struggle)
             if (game && game.clashActive) {
                 if (['KeyF', 'KeyG', 'KeyH', 'Space'].includes(e.code)) {
                     game.clashBalance += 3.2;
@@ -2009,11 +2466,6 @@
             keys[e.code] = false;
         });
 
-        /**
-         * ============================================================================
-         * CONTROLADOR DE JOYSTICK VIRTUAL 360° Y BOTONES MULTITOUCH PARA TABLET
-         * ============================================================================
-         */
         const joystickEl = document.getElementById('virtualJoystick');
         const stickEl = document.getElementById('joystickStick');
         let joystickTouchId = null;
@@ -2035,7 +2487,6 @@
 
             stickEl.style.transform = `translate(${dx}px, ${dy}px)`;
 
-            // Umbrales ergonómicos para moverse, saltar y cubrirse
             const normX = dx / maxRadius;
             const normY = dy / maxRadius;
 
@@ -2085,7 +2536,6 @@
         joystickEl.addEventListener('touchend', endJoystickTouch, { passive: false });
         joystickEl.addEventListener('touchcancel', endJoystickTouch, { passive: false });
 
-        // Soporte ratón opcional para probar el joystick en escritorio
         let mouseDraggingJoy = false;
         joystickEl.addEventListener('mousedown', (e) => {
             mouseDraggingJoy = true;
@@ -2101,7 +2551,6 @@
             }
         });
 
-        // Botones táctiles de acción con soporte multitouch independiente
         document.querySelectorAll('.touch-btn').forEach(btn => {
             const player = btn.getAttribute('data-player') || '1';
             const action = btn.getAttribute('data-action');
@@ -2119,7 +2568,6 @@
 
                 if (isDown) {
                     btn.classList.add('pressed');
-                    // Sumar fuerza en el Choque de Poderes (Beam Struggle)
                     if (game && game.clashActive && ['attack', 'blast', 'ultimate'].includes(action)) {
                         game.clashBalance += (player === '1' ? 4.2 : -4.2);
                         sound.playChargeTick();
@@ -2159,19 +2607,87 @@
 
         const game = new GameManager();
 
+        // Renderizar cuadrículas de selección de los 8 personajes para J1 y J2/CPU
+        function renderRosterGrids() {
+            const p1Grid = document.getElementById('p1RosterGrid');
+            const p2Grid = document.getElementById('p2RosterGrid');
+            p1Grid.innerHTML = '';
+            p2Grid.innerHTML = '';
+
+            Object.values(CHARACTERS).forEach(char => {
+                // Botón Jugador 1
+                const isSelectedP1 = game.p1Choice === char.id;
+                const btn1 = document.createElement('button');
+                btn1.className = `flex flex-col items-center justify-center p-1.5 rounded-xl border-2 transition cursor-pointer ${
+                    isSelectedP1
+                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_15px_rgba(56,189,248,0.5)] scale-105`
+                        : 'border-slate-800 bg-slate-950/70 hover:border-slate-600 opacity-80 hover:opacity-100'
+                }`;
+                btn1.innerHTML = `
+                    <span class="text-xl sm:text-2xl">${char.icon}</span>
+                    <span class="font-anime text-[11px] sm:text-xs tracking-wide mt-0.5 ${isSelectedP1 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
+                `;
+                btn1.addEventListener('click', () => {
+                    game.p1Choice = char.id;
+                    renderRosterGrids();
+                });
+                p1Grid.appendChild(btn1);
+
+                // Botón Jugador 2 / CPU
+                const isSelectedP2 = game.p2Choice === char.id;
+                const btn2 = document.createElement('button');
+                btn2.className = `flex flex-col items-center justify-center p-1.5 rounded-xl border-2 transition cursor-pointer ${
+                    isSelectedP2
+                        ? `${char.borderClass} bg-slate-800 shadow-[0_0_15px_rgba(168,85,247,0.5)] scale-105`
+                        : 'border-slate-800 bg-slate-950/70 hover:border-slate-600 opacity-80 hover:opacity-100'
+                }`;
+                btn2.innerHTML = `
+                    <span class="text-xl sm:text-2xl">${char.icon}</span>
+                    <span class="font-anime text-[11px] sm:text-xs tracking-wide mt-0.5 ${isSelectedP2 ? char.textClass : 'text-slate-300'}">${char.shortName}</span>
+                `;
+                btn2.addEventListener('click', () => {
+                    game.p2Choice = char.id;
+                    renderRosterGrids();
+                });
+                p2Grid.appendChild(btn2);
+            });
+
+            // Actualizar insignias y vista previa del combate
+            const c1 = CHARACTERS[game.p1Choice];
+            const c2 = CHARACTERS[game.p2Choice];
+
+            const b1 = document.getElementById('p1SelectedBadge');
+            b1.textContent = c1.name;
+            b1.className = `text-xs font-anime tracking-wider ${c1.badgeBg} text-white px-2.5 py-0.5 rounded-full`;
+
+            const b2 = document.getElementById('p2SelectedBadge');
+            b2.textContent = c2.name;
+            b2.className = `text-xs font-anime tracking-wider ${c2.badgeBg} text-white px-2.5 py-0.5 rounded-full`;
+
+            document.getElementById('matchupPreview').innerHTML = `
+                <span class="${c1.textClass} font-bold">${c1.name}</span> <span class="text-slate-400 text-[11px]">${c1.ultName}</span>
+                <span class="text-amber-400 font-anime text-base mx-1.5">VS</span>
+                <span class="${c2.textClass} font-bold">${c2.name}</span> <span class="text-slate-400 text-[11px]">${c2.ultName}</span>
+            `;
+        }
+
+        renderRosterGrids();
+
         // Eventos UI del Menú
         document.getElementById('mode1P').addEventListener('click', () => {
             game.mode = '1P';
-            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-2.5 px-3 rounded-lg text-xs sm:text-sm border-2 border-amber-200 cursor-pointer transition';
-            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2.5 px-3 rounded-lg text-xs sm:text-sm border-2 border-transparent cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-amber-200 cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.remove('opacity-40', 'pointer-events-none');
+            document.getElementById('p2ColumnTitle').textContent = '4. Rival (CPU)';
         });
 
         document.getElementById('mode2P').addEventListener('click', () => {
             game.mode = '2P';
-            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-2.5 px-3 rounded-lg text-xs sm:text-sm border-2 border-amber-200 cursor-pointer transition';
-            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2.5 px-3 rounded-lg text-xs sm:text-sm border-2 border-transparent cursor-pointer transition';
+            document.getElementById('mode2P').className = 'mode-btn bg-amber-500 text-slate-950 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-amber-200 cursor-pointer transition';
+            document.getElementById('mode1P').className = 'mode-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold py-2 px-2.5 rounded-lg text-xs border-2 border-transparent cursor-pointer transition';
             document.getElementById('difficultyBox').classList.add('opacity-40', 'pointer-events-none');
+            document.getElementById('p2ColumnTitle').textContent = '4. Jugador 2';
         });
 
         document.querySelectorAll('.diff-btn').forEach(btn => {
@@ -2182,18 +2698,6 @@
                 });
                 btn.className = 'diff-btn bg-purple-600 text-white font-bold py-2 px-2 rounded-lg text-xs border border-purple-300 cursor-pointer transition';
             });
-        });
-
-        document.getElementById('selectBuu').addEventListener('click', () => {
-            game.p1Choice = 'buu';
-            document.getElementById('selectBuu').className = 'char-card cursor-pointer rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-pink-950/90 to-slate-900 border-2 border-pink-400 shadow-[0_0_25px_rgba(244,114,182,0.35)] transition transform hover:scale-[1.02]';
-            document.getElementById('selectBeerus').className = 'char-card cursor-pointer rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-purple-950/80 to-slate-900 border-2 border-slate-700 hover:border-purple-400 transition transform hover:scale-[1.02]';
-        });
-
-        document.getElementById('selectBeerus').addEventListener('click', () => {
-            game.p1Choice = 'beerus';
-            document.getElementById('selectBeerus').className = 'char-card cursor-pointer rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-purple-950/90 to-slate-900 border-2 border-purple-400 shadow-[0_0_25px_rgba(168,85,247,0.4)] transition transform hover:scale-[1.02]';
-            document.getElementById('selectBuu').className = 'char-card cursor-pointer rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-pink-950/80 to-slate-900 border-2 border-slate-700 hover:border-pink-400 transition transform hover:scale-[1.02]';
         });
 
         document.getElementById('btnStartFight').addEventListener('click', () => game.startMatch());
@@ -2246,7 +2750,6 @@
             game.update(dt);
             game.draw();
 
-            // Limpiar pulsaciones únicas (teclado y táctil) al final del fotograma
             for (const code in keysJustPressed) {
                 delete keysJustPressed[code];
             }
